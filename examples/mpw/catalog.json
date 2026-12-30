@@ -1,0 +1,94 @@
+{
+  "devices": [
+    {
+      "raw_source": "MPW/dual-ring.gds",
+      "name": "Dual ring",
+      "name_en": "Dual ring",
+      "name_zh": "双微环",
+      "width_um": 2500,
+      "height_um": 2500,
+      "source_sha256": "a4b54a32cc1c301796ce96c0e3ac8413fb44d5af31815a3cd080961b5eed5b4c",
+      "allowed_rots": [
+        0,
+        2
+      ],
+      "test_rows": 6,
+      "coupon_source_sha256": "cbd5b7298e639740bb604199ec922d3683c60e4a2808a82d45b46ef8b754772d"
+    },
+    {
+      "raw_source": "MPW/mzi.gds",
+      "name": "MZI",
+      "name_en": "MZI",
+      "name_zh": "马赫-曾德尔干涉仪",
+      "width_um": 5150,
+      "height_um": 2500,
+      "source_sha256": "f539298b0f8f500b9927a84ed28a2c8a2423e437cfa0369e897f5169faaf6dd5",
+      "allowed_rots": [
+        0,
+        2
+      ],
+      "test_rows": 6,
+      "coupon_source_sha256": "bcfcd90340dfadd22a1c65d232cdb475bb95a3d6560e46553ce089ed3398f153"
+    },
+    {
+      "raw_source": "MPW/mmi-tree.gds",
+      "name": "1 × 4 MMI",
+      "name_en": "1 × 4 MMI",
+      "name_zh": "1 × 4 多模干涉分束器",
+      "width_um": 10450,
+      "height_um": 5150,
+      "source_sha256": "bbf594267d67e9661b92dd0a8400b5e2be43e3f727dac6c32ffb7b28b7d2cb15",
+      "allowed_rots": [
+        0,
+        2
+      ],
+      "test_rows": 10,
+      "coupon_source_sha256": "bb29d606eda212a4f06dff3f26a9fe02c8fe9bbf120d3a44daa00a7752139b7a"
+    },
+    {
+      "raw_source": "MPW/coupler-bank.gds",
+      "name": "Coupler bank",
+      "name_en": "Coupler bank",
+      "name_zh": "定向耦合器组",
+      "width_um": 2500,
+      "height_um": 5150,
+      "source_sha256": "379f417cc361da73e2f59c07599a06672d377fd53363182839ddfa6064e45b97",
+      "allowed_rots": [
+        0,
+        2
+      ],
+      "test_rows": 8,
+      "coupon_source_sha256": "ccf64e8f8983e133be3e1fdc792cc4670625cb8e18623e255100c14aa6daf5b3"
+    },
+    {
+      "raw_source": "MPW/folded-delay.gds",
+      "name": "Folded delay",
+      "name_en": "Folded delay",
+      "name_zh": "折返延迟线",
+      "width_um": 5150,
+      "height_um": 5150,
+      "source_sha256": "3afdaa5cb34f926c49efe51371b52fe118047cf4803a7e8c88fa7bd56af14f5f",
+      "allowed_rots": [
+        0,
+        2
+      ],
+      "test_rows": 7,
+      "coupon_source_sha256": "1b9347d5de13ae74c82159b3e719293f6724af4ccc9f8372f2256896bb32b559"
+    },
+    {
+      "raw_source": "MPW/ring-bank.gds",
+      "name": "Ring bank",
+      "name_en": "Ring bank",
+      "name_zh": "微环阵列",
+      "width_um": 10450,
+      "height_um": 10450,
+      "source_sha256": "dc76692d35dec110b0800d911f40642f5556a6d7b0f8e6d85183218c9c40b02b",
+      "allowed_rots": [
+        0,
+        2
+      ],
+      "test_rows": 12,
+      "coupon_source_sha256": "13a9bc45d8fe940821ac25a8e6d91e8d7d5d8e462394d01900e81f0978b80845"
+    }
+  ]
+}

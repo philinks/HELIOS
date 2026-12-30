@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.460
+Open a blank wafer workspace.
+
+2
+00:00:03.500 --> 00:00:07.460
+Choose Load Demo to add the built-in GDS library.
+
+3
+00:00:07.500 --> 00:00:11.960
+Import the showcase GDS files alongside the demo library.
+
+4
+00:00:12.000 --> 00:00:16.960
+Press F1 for keyboard shortcuts. Esc closes the guide.
+
+5
+00:00:17.000 --> 00:00:21.960
+Ctrl+F to search AWG. Click AWG, then Ctrl-click AWGR.
+
+6
+00:00:22.000 --> 00:00:25.960
+Refine the search to AWGR. Only the visible selection can be placed.
+
+7
+00:00:26.000 --> 00:00:30.960
+Choose Batch N and enter 2. The wafer receives only AWGRs.
+
+8
+00:00:31.000 --> 00:00:35.460
+Select one AWGR, press F to focus, and hide labels.
+
+9
+00:00:35.500 --> 00:00:38.960
+Switch to light theme. The selection and view stay put.
+
+10
+00:00:39.000 --> 00:00:42.460
+Switch back to dark theme before inspecting the waveguides.
+
+11
+00:00:42.500 --> 00:00:46.460
+Zoom in on the left free-propagation region and its waveguides.
+
+12
+00:00:46.500 --> 00:00:50.460
+Inspect the right star coupler and its array-side junctions.
+
+13
+00:00:50.500 --> 00:00:54.460 line:24% position:50% size:62% align:center
+Bottom flat is the chord length.
+Set it to 0 for a round wafer.
+Use Wide Center and Balanced Mix.
+
+14
+00:00:54.500 --> 00:00:57.960 line:80% position:50% size:72% align:center
+Ø 75 mm round wafer.
+Auto Arrange uses the same GDS library.
+
+15
+00:00:58.000 --> 00:01:01.460 line:80% position:50% size:72% align:center
+Ø 150 mm round wafer.
+Auto Arrange uses the same GDS library.
+
+16
+00:01:01.500 --> 00:01:04.960 line:80% position:50% size:72% align:center
+150 → 100 mm: run Auto Arrange again
+to clear edge violations.
+
+17
+00:01:05.000 --> 00:01:08.460
+Inspect the rounded split of the showcase Y-branch.
+
+18
+00:01:08.500 --> 00:01:11.960
+Inspect the showcase ring and its separate bus waveguides.
+
+19
+00:01:12.000 --> 00:01:15.460
+In the practice layout, select the middle column.
+
+20
+00:01:15.500 --> 00:01:18.460
+Use +500 on the column card to widen its frame by 500 µm.
+
+21
+00:01:18.500 --> 00:01:21.460
+Fit Min Width uses the widest die plus Min Gap,
+rounded to the tool’s width step.
+
+22
+00:01:21.500 --> 00:01:24.960
+Compact stacks dies vertically at the Min Gap
+between their bounding boxes.
+
+23
+00:01:25.000 --> 00:01:28.460
+Pack Cols L→R: with one column selected,
+all columns pack left to right at Min Gap.
+
+24
+00:01:28.500 --> 00:01:32.460
+Press Ctrl+S to save. Reopen and check the saved draft.
+
+25
+00:01:32.500 --> 00:01:37.460
+Set clearance layer 1/0 and run Preview.
+
+26
+00:01:37.500 --> 00:01:42.460 line:69% position:46% size:60% align:center
+B: C006 → C005 (layer 1/0)
+Same-X clearance 1393.38 µm
+Bounding-box gap 100 µm
+
+27
+00:01:42.500 --> 00:01:48.960 line:69% position:46% size:60% align:center
+Confirm partial export for six AWGR dies.
+Find the four files in the inspector.
+
+28
+00:01:49.000 --> 00:01:53.500 line:57% position:49% size:60% align:center
+In the export folder, verify manifest.json
+to check the exported GDS.

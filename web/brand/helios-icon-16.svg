@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="HELIOS Icon 16px">
+  <!-- Simplified high-contrast wafer silhouette with primary bottom flat -->
+  <path d="M 4.8 14.35 A 7.1 7.1 0 1 1 11.2 14.35 L 4.8 14.35 Z"
+        fill="#09111E" stroke="#2DD4BF" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Bold pixel-snapped H pillars -->
+  <rect x="4.1" y="3.5" width="2.4" height="8.7" rx="0.6" fill="#DFF9FF"/>
+  <rect x="9.5" y="3.5" width="2.4" height="8.7" rx="0.6" fill="#7EE3D6"/>
+  <!-- Crisp horizontal optical beam crossbar -->
+  <rect x="5.8" y="6.95" width="4.4" height="1.9" rx="0.35" fill="#DFF9FF"/>
+  <!-- Restrained coral focal point -->
+  <circle cx="8" cy="7.9" r="1.05" fill="#FF5E52"/>
+</svg>

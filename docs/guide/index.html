@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HELIOS · 离线操作指南</title>
+  <link rel="icon" href="../../web/brand/helios-icon.svg">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../media/captions.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <span id="zh-CN" class="language-anchor" aria-hidden="true"></span>
+    <span id="en" class="language-anchor" aria-hidden="true"></span>
+    <div class="wrap header-row">
+      <div class="brand">
+        <img src="../../web/brand/helios-icon.svg" alt="" width="37" height="37">
+        <img src="../../web/brand/helios-wordmark.svg" alt="HELIOS" width="113" height="24">
+      </div>
+      <nav class="language-switch" aria-label="语言 / Language">
+        <a href="#zh-CN" lang="zh-CN" aria-current="true">简体中文</a>
+        <a href="#en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="guide" lang="zh-CN">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">离线操作指南 <span>v0.3.2</span></p>
+          <h1>从已有 GDS<br>开始排片</h1>
+          <p class="hero-lead">把芯片排到整片晶圆或单个曝光场。手动调整位置与列宽，完成预览、导出和 GDS 回读。</p>
+          <div class="actions">
+            <a class="button primary" href="#start-zh">开始使用</a>
+            <a class="button secondary" href="#watch-zh">观看视频</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="../media/hero-4k.png" width="3840" height="2160" alt="HELIOS 工作台，画布展示已排片的整圆晶圆及布局控件">
+        </div>
+      </section>
+
+      <nav class="sections" aria-label="指南章节">
+        <a href="#start-zh">开始使用</a>
+        <a href="#watch-zh">观看视频</a>
+        <a href="#workflow-zh">排片与导出</a>
+        <a href="#shortcuts-zh">键盘快捷键</a>
+      </nav>
+
+      <section class="doc-section" id="start-zh">
+        <div class="section-head">
+          <h2>开始使用</h2>
+          <p>以下两种桌面用法均适用于 Windows x64，需要 Microsoft Edge WebView2。桌面程序已内置 Python。</p>
+        </div>
+        <div class="two-up">
+          <div class="card">
+            <h3>安装版</h3>
+            <p>对照 <code>RELEASE-SHA256.txt</code> 核对 Windows 发行 ZIP，再解压并运行 <code>setup.exe</code>。从 Windows 开始菜单启动 <strong>HELIOS</strong>。要在浏览器打开本指南，从同一菜单选择 <strong>HELIOS Offline Guide</strong>，或打开安装目录内的 <code>docs/guide/index.html</code>。</p>
+          </div>
+          <div class="card">
+            <h3>解压直接运行</h3>
+            <p>将整个仓库或发行源码 ZIP 解压到可写目录，核验发行校验值后打开根目录的 <code>HELIOS.exe</code>。程序和安装包均未签名，请从可信发行来源获取。</p>
+          </div>
+        </div>
+        <p class="note">桌面应用默认在 <code>HELIOS.exe</code> 旁创建 <code>workspace</code>。备份前先关闭程序，复制整个工作区并保留原始 GDS。同一个工作区使用一个编辑窗口。</p>
+        <p class="note"><strong>从 v0.3.1 升级</strong>　官方安装版可以在原位置升级。解压版请放入新目录，启动前将备份的工作区复制到新程序旁。若目标位置已经有工作区，先保留两份，避免覆盖。打开旧方案后，先核对来源，再重新校验和预览。</p>
+      </section>
+
+      <section class="doc-section" id="watch-zh">
+        <div class="section-head">
+          <h2>观看视频</h2>
+          <p>可在这里直接播放。使用完整播放器可按章节跳转、切换中英字幕并观看 4K 宣传片。</p>
+        </div>
+        <div class="two-up video-grid">
+          <div class="card clip">
+            <video data-clip="demo" controls playsinline preload="none" poster="../media/hero-4k.png" aria-labelledby="demo-zh">
+              <source src="../media/demo-zh-CN.mp4" type="video/mp4">
+            </video>
+            <div class="clip-copy">
+              <h3 id="demo-zh">宣传片 <span class="duration">0:51</span></h3>
+              <p>旋转 AWGR，框选、合并并拖入一列，再调整 MPW 曝光场，导出并回读。</p>
+              <a href="../media/demo-zh-CN.mp4">打开宣传片 MP4</a>
+            </div>
+          </div>
+          <div class="card clip">
+            <video data-clip="walkthrough" controls playsinline preload="none" poster="../media/workbench-light.png" aria-labelledby="walkthrough-zh">
+              <source src="../media/walkthrough-zh-CN.mp4" type="video/mp4">
+            </video>
+            <div class="clip-copy">
+              <h3 id="walkthrough-zh">操作教程 <span class="duration">1:53.5</span></h3>
+              <p>载入示例，筛选和放置 AWGR，调整列宽与芯片间隔，核对六颗芯片的导出。</p>
+              <a href="../media/walkthrough-zh-CN.mp4">打开教程 MP4</a>
+            </div>
+          </div>
+        </div>
+        <a class="button secondary media-link" href="../media/index.html#zh-CN">视频播放器与章节 <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="doc-section" id="workflow-zh">
+        <div class="section-head">
+          <h2>排片与导出</h2>
+          <p>双击 <code>HELIOS.exe</code> 默认打开「硅光 · 多项目晶圆」。各工作区单独保存。若重开后看到的是示例，从<strong>「预设 ▾」</strong>选回上次编辑的工作区即可继续。</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>选择边界与器件来源</h3>
+            <p>先试试 200 mm 晶圆上的 26 × 33 mm 曝光场，也可以选 100 mm<strong>「带主平边」</strong>。要排自己的器件，选<strong>「主工作区」</strong>，点击<strong>「+ 导入 GDS」</strong>添加只有一个顶层 Cell 的文件。点击<strong>「载入示例」</strong>可加入 14 个内置 GDS 来源。</p>
+          </li>
+          <li>
+            <h3>放置芯片并编辑列</h3>
+            <p>确定直径、主平边、边缘排除宽度和芯片间隙。点击<strong>「自动排片」</strong>，也可选中器件卡片后点击<strong>「+ 放入所选」</strong>。筛选后只有仍可见的选中器件会放入。按 <kbd>B</kbd> 切到框选模式，选中两颗芯片，点击<strong>「横排合并」</strong>，拖动整组入列，松手后核对列宽和邻片位置。</p>
+            <p>按 <kbd>Ctrl+D</kbd> 复制。若提示副本将放到可用区域外，选择取消可保留原方案。确认暂放后，按 <kbd>F</kbd> 找到副本并移到有效位置，或按 <kbd>Ctrl+Z</kbd> 撤销。预览前先排除越界和间隙问题。</p>
+          </li>
+          <li>
+            <h3>校验、预览与导出</h3>
+            <p>点击<strong>「校验」</strong>，检查越界、重叠和平台规则。在<strong>「列内间隔」</strong>选择净距检测层，例如 <code>1/0</code>。点击<strong>「预览」</strong>查看回读结果与未排来源，确认有意省略的来源后再<strong>「导出」</strong>。编辑或换源后重新预览。</p>
+          </li>
+          <li>
+            <h3>保存草案并整理交付</h3>
+            <p>按 <kbd>Ctrl+S</kbd>，待标题前的星号消失后关闭。如遇保存冲突，先记下本窗口改动，再选择<strong>「重新载入最新」</strong>。确认后会丢弃当前未保存的改动。保留以下四个文件，以及复核所需的源 GDS。</p>
+          </li>
+        </ol>
+        <ul class="file-list">
+          <li><code>wafer.gds</code></li>
+          <li><code>layout.wafer.json</code></li>
+          <li><code>placements.csv</code></li>
+          <li><code>manifest.json</code></li>
+        </ul>
+        <div class="notes">
+          <p class="note"><strong>「各放一颗」</strong>每个来源至多放一次；<strong>「填满晶圆」</strong>优先覆盖来源，再重复放置；<strong>「均衡混排」</strong>在可行范围内平衡重复次数。掩膜填充是独立图层上的可选几何。</p>
+          <p class="note"><strong>读懂同 X 净距。</strong> 宣传片中的 MPW 布局共有 28 颗芯片。其中一对相邻芯片的包围盒投影间距为 150.002 µm，在 <code>1/0</code> 层的最小同 X 垂直净距为 412.692 µm。同 X 净距沿共同的 X 坐标测量图形边缘之间的垂直距离。所选层缺少图形或没有公共 X 区间时，查看报告给出的空值原因。</p>
+        </div>
+        <div class="two-up examples">
+          <figure class="card">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../media/workbench-light.png">
+              <img src="../media/columns-zh-CN.gif" alt="组合拖进目标列，相邻列随之移动" loading="lazy">
+            </picture>
+            <figcaption><a href="../media/columns-zh-CN.gif">整组入列与列宽调整</a></figcaption>
+          </figure>
+          <figure class="card">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../media/hero-4k.png">
+              <img src="../media/wafer-sizes-zh-CN.gif" alt="工作台切换晶圆直径并重新排片" loading="lazy">
+            </picture>
+            <figcaption><a href="../media/wafer-sizes-zh-CN.gif">改变晶圆直径并重排</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="doc-section" id="shortcuts-zh">
+        <div class="section-head"><h2>键盘快捷键</h2></div>
+        <dl class="keymap card">
+          <div><dt><kbd>F1</kbd> <kbd>?</kbd></dt><dd>打开或关闭快捷键速查。</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>关闭弹窗、取消手势或清除选区。</dd></div>
+          <div><dt><kbd>Ctrl+F</kbd> <kbd>/</kbd> <kbd>Enter</kbd></dt><dd>聚焦器件搜索框。按 Enter 从搜索框回到画布。</dd></div>
+          <div><dt><kbd>F</kbd> <kbd>0</kbd> <kbd>+</kbd> <kbd>=</kbd> <kbd>-</kbd> <kbd>−</kbd></dt><dd>聚焦所选、显示全图、放大或缩小。</dd></div>
+          <div><dt><kbd>B</kbd> <kbd>E</kbd></dt><dd>切换框选与平移并退出画列。查看单颗芯片或编辑所选组。</dd></div>
+          <div><dt><kbd>R</kbd> <kbd>Shift+R</kbd></dt><dd>逆时针或顺时针旋转。</dd></div>
+          <div><dt><kbd>Ctrl+D</kbd> <kbd>Ctrl+Z</kbd> <kbd>Ctrl+S</kbd></dt><dd>复制、撤销或保存。</dd></div>
+          <div><dt><kbd>Delete</kbd> <kbd>Backspace</kbd></dt><dd>删除选区。</dd></div>
+        </dl>
+        <p class="note">示例 GDS 为合成器件。HELIOS 核对排片几何和所选图层净距。光学性能、工艺认证和代工厂 DRC 需另行验证。请将私有 GDS 与工作区文件留在本地。</p>
+      </section>
+
+      <footer class="guide-footer">
+        <a href="../../LICENSE">MIT 许可</a>
+        <a href="../../THIRD_PARTY_NOTICES.md">第三方声明</a>
+        <a href="#zh-CN">返回顶部 <span aria-hidden="true">↑</span></a>
+      </footer>
+    </article>
+
+    <article class="guide" lang="en">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Offline guide <span>v0.3.2</span></p>
+          <h1>Wafer layout<br> in HELIOS</h1>
+          <p class="hero-lead">Place existing GDS dies on a full wafer or in an exposure field. Refine the layout by hand, then preview, export and read back the geometry.</p>
+          <div class="actions">
+            <a class="button primary" href="#start-en">Get started</a>
+            <a class="button secondary" href="#watch-en">Watch the videos</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="../media/hero-4k.png" width="3840" height="2160" alt="HELIOS workbench with a populated circular wafer and layout controls">
+        </div>
+      </section>
+
+      <nav class="sections" aria-label="Guide sections">
+        <a href="#start-en">Get started</a>
+        <a href="#watch-en">Watch the videos</a>
+        <a href="#workflow-en">Layout and export</a>
+        <a href="#shortcuts-en">Keyboard shortcuts</a>
+      </nav>
+
+      <section class="doc-section" id="start-en">
+        <div class="section-head">
+          <h2>Get started</h2>
+          <p>Choose a Windows x64 desktop route. Microsoft Edge WebView2 is required. Python comes with the desktop app.</p>
+        </div>
+        <div class="two-up">
+          <div class="card">
+            <h3>Windows installer</h3>
+            <p>Verify the Windows release ZIP against <code>RELEASE-SHA256.txt</code>, then extract it and run <code>setup.exe</code>. Launch <strong>HELIOS</strong> from the Windows Start menu. To open this guide in your browser, choose <strong>HELIOS Offline Guide</strong> from the same menu or open <code>docs/guide/index.html</code> in the installation folder.</p>
+          </div>
+          <div class="card">
+            <h3>Extract and run</h3>
+            <p>Extract the full repository or release source ZIP to a writable folder. Verify the supplied checksum and open <code>HELIOS.exe</code> from the extracted root. The EXE and setup are unsigned. Run the verified copy from the release source you trust.</p>
+          </div>
+        </div>
+        <p class="note">Both desktop routes use a <code>workspace</code> folder next to <code>HELIOS.exe</code> by default. Close HELIOS before copying the workspace for backup. Keep the original GDS files. Work in one editing window per workspace.</p>
+        <p class="note"><strong>From v0.3.1</strong> · The official installer can upgrade in place. For the portable edition, extract to a new folder and copy your backup next to the new executable before opening it. Keep both copies if the destination already has a workspace. Check the sources in the reopened plan and run Check and Preview again.</p>
+      </section>
+
+      <section class="doc-section" id="watch-en">
+        <div class="section-head">
+          <h2>Watch the videos</h2>
+          <p>Play either video here. Open the full player for chapters, switchable English and Chinese captions and the 4K demo.</p>
+        </div>
+        <div class="two-up video-grid">
+          <div class="card clip">
+            <video data-clip="demo" controls playsinline preload="none" poster="../media/hero-4k.png" aria-labelledby="demo-en">
+              <source src="../media/demo.mp4" type="video/mp4">
+            </video>
+            <div class="clip-copy">
+              <h3 id="demo-en">Demo <span class="duration">0:51</span></h3>
+              <p>Rotate an AWGR, merge and move a group, resize an MPW field, then export and read back the result.</p>
+              <a href="../media/demo.mp4">Open the demo MP4</a>
+            </div>
+          </div>
+          <div class="card clip">
+            <video data-clip="walkthrough" controls playsinline preload="none" poster="../media/workbench-light.png" aria-labelledby="walkthrough-en">
+              <source src="../media/walkthrough.mp4" type="video/mp4">
+            </video>
+            <div class="clip-copy">
+              <h3 id="walkthrough-en">Walkthrough <span class="duration">1:53.5</span></h3>
+              <p>Load examples, search for AWGRs, place dies, adjust columns and verify a six-die export.</p>
+              <a href="../media/walkthrough.mp4">Open the walkthrough MP4</a>
+            </div>
+          </div>
+        </div>
+        <a class="button secondary media-link" href="../media/index.html#en">Video player and chapters <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="doc-section" id="workflow-en">
+        <div class="section-head">
+          <h2>Layout and export</h2>
+          <p>Double-clicking <code>HELIOS.exe</code> opens <strong>SiPh · MPW</strong> by default. Each workspace saves separately. If the demo appears when you reopen HELIOS, use <strong>Presets ▾</strong> to return to the workspace you edited.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Choose a boundary and sources</h3>
+            <p>Try the 26 × 33 mm field on a 200 mm wafer or choose the 100 mm <strong>Primary flat</strong>. For your own designs, select <strong>Main workspace</strong> and click <strong>+ Import GDS</strong>. Each file needs one top-level cell. <strong>Load Demo</strong> adds 14 built-in GDS sources.</p>
+          </li>
+          <li>
+            <h3>Place dies and edit columns</h3>
+            <p>Set the wafer diameter, primary flat, edge exclusion and die gap. Choose <strong>Auto Arrange</strong>, or select cards and use <strong>+ Place Sel</strong>. Catalog actions apply to the selected sources still visible after filtering. Press <kbd>B</kbd> to select the box tool, box-select two dies, choose <strong>Merge Horizontal</strong> and drag the group into a column. Check the result after you release the mouse.</p>
+            <p>Use <kbd>Ctrl+D</kbd> to duplicate the selection. If HELIOS asks to put copies outside the usable area, cancel to leave the plan unchanged. If you accept, press <kbd>F</kbd> to find the copies and move them into place, or use <kbd>Ctrl+Z</kbd> to undo. Resolve boundary and spacing issues before previewing.</p>
+          </li>
+          <li>
+            <h3>Check, preview and export</h3>
+            <p>Run <strong>Check</strong> and correct boundary violations, overlaps or platform issues. In <strong>Column Spacing</strong>, choose the geometry layers such as <code>1/0</code>. Run <strong>Preview</strong> and check clearance values and unplaced sources. Review any intentionally omitted sources, then use <strong>Export</strong>. After any edit or source change, run Preview again.</p>
+          </li>
+          <li>
+            <h3>Save and keep the deliverables</h3>
+            <p>Press <kbd>Ctrl+S</kbd> and wait for the title-bar asterisk to clear. If a save conflict occurs, record your edits before choosing <strong>Reload Latest</strong>, which discards unsaved edits in the current window. Keep the four files below together with the source GDS needed for verification.</p>
+          </li>
+        </ol>
+        <ul class="file-list">
+          <li><code>wafer.gds</code></li>
+          <li><code>layout.wafer.json</code></li>
+          <li><code>placements.csv</code></li>
+          <li><code>manifest.json</code></li>
+        </ul>
+        <div class="notes">
+          <p class="note"><strong>Place Once</strong> places up to one die per source. <strong>Fill Wafer</strong> covers sources before adding repeats. <strong>Balanced Mix</strong> spreads repeats across feasible sources. Mask dummy fill is optional geometry on its own layer.</p>
+          <p class="note"><strong>Read the spacing table.</strong> In the demo’s 28-die MPW, an adjacent pair has a 150.002 µm bounding-box gap and 412.692 µm minimum same-X vertical clearance on layer <code>1/0</code>. Same-X clearance measures the distance between shape edges at shared X coordinates. If the selected layers lack usable geometry or a shared X range, read the reason beside the empty result.</p>
+        </div>
+        <div class="two-up examples">
+          <figure class="card">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../media/workbench-light.png">
+              <img src="../media/columns.gif" alt="Grouped dies move into a column and the neighboring column shifts" loading="lazy">
+            </picture>
+            <figcaption><a href="../media/columns.gif">Group and move into a column</a></figcaption>
+          </figure>
+          <figure class="card">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../media/hero-4k.png">
+              <img src="../media/wafer-sizes.gif" alt="The workbench selects different wafer diameters and rearranges the dies" loading="lazy">
+            </picture>
+            <figcaption><a href="../media/wafer-sizes.gif">Change wafer diameter and rearrange</a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="doc-section" id="shortcuts-en">
+        <div class="section-head"><h2>Keyboard shortcuts</h2></div>
+        <dl class="keymap card">
+          <div><dt><kbd>F1</kbd> <kbd>?</kbd></dt><dd>Open or close keyboard shortcuts.</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Close a dialog, cancel a gesture or clear the selection.</dd></div>
+          <div><dt><kbd>Ctrl+F</kbd> <kbd>/</kbd> <kbd>Enter</kbd></dt><dd>Focus the catalog search. Press Enter there to return to the canvas.</dd></div>
+          <div><dt><kbd>F</kbd> <kbd>0</kbd> <kbd>+</kbd> <kbd>=</kbd> <kbd>-</kbd> <kbd>−</kbd></dt><dd>Focus the selection, fit the layout, zoom in or zoom out.</dd></div>
+          <div><dt><kbd>B</kbd> <kbd>E</kbd></dt><dd>Switch between box selection and pan and exit column drawing. Inspect one die or edit the selected group.</dd></div>
+          <div><dt><kbd>R</kbd> <kbd>Shift+R</kbd></dt><dd>Rotate counterclockwise or clockwise.</dd></div>
+          <div><dt><kbd>Ctrl+D</kbd> <kbd>Ctrl+Z</kbd> <kbd>Ctrl+S</kbd></dt><dd>Duplicate, undo or save.</dd></div>
+          <div><dt><kbd>Delete</kbd> <kbd>Backspace</kbd></dt><dd>Delete the selection.</dd></div>
+        </dl>
+        <p class="note">The GDS examples are synthetic. HELIOS checks placement geometry and selected-layer spacing. Evaluate optical performance, process qualification and foundry DRC separately. Keep private inputs and workspace files local.</p>
+      </section>
+
+      <footer class="guide-footer">
+        <a href="../../LICENSE">MIT license</a>
+        <a href="../../THIRD_PARTY_NOTICES.md">Third-party notices</a>
+        <a href="#en">Back to the top <span aria-hidden="true">↑</span></a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 96" width="444" height="96" role="img" aria-label="HELIOS">
+  <defs>
+    <linearGradient id="wmBeamLight" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#7EE3D6"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- H: twin vertical photonic pillars + horizontal optical beam crossbar + coral focal point -->
+  <path d="M 18 16 H 28.5 V 80 H 18 Z M 67.5 16 H 78 V 80 H 67.5 Z" fill="#DFF9FF"/>
+  <rect x="31.5" y="43.5" width="33" height="9" rx="1.5" fill="url(#wmBeamLight)"/>
+  <circle cx="48" cy="48" r="3.1" fill="#FF5E52"/>
+
+  <!-- E: vertical spine with detached optical beam middle bar -->
+  <path d="M 100 16 H 150 V 26 H 110.5 V 70 H 150 V 80 H 100 Z" fill="#DFF9FF"/>
+  <rect x="114.5" y="43.5" width="31.5" height="9" rx="1.5" fill="url(#wmBeamLight)"/>
+
+  <!-- L: clean architectural stem and base -->
+  <path d="M 172 16 H 182.5 V 70 H 218 V 80 H 172 Z" fill="#DFF9FF"/>
+
+  <!-- I: precision vertical pillar threaded by the optical beam line -->
+  <path d="M 237 16 H 247.5 V 44 H 237 Z M 237 52 H 247.5 V 80 H 237 Z" fill="#DFF9FF"/>
+  <rect x="237" y="45.8" width="10.5" height="4.4" fill="#7EE3D6"/>
+
+  <!-- O: wafer contour with primary bottom flat -->
+  <path fill-rule="evenodd"
+        d="M 292.25 78 A 33 33 0 1 1 319.75 78 Z M 294.78 67.5 A 22.5 22.5 0 1 1 317.22 67.5 Z"
+        fill="#DFF9FF"/>
+  <line x1="293.5" y1="78" x2="318.5" y2="78" stroke="#2DD4BF" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- S: symmetric geometric photonic S aligned to the y=48 beam axis -->
+  <path d="M 418 21.25 H 382 A 13.375 13.375 0 0 0 382 48 H 404 A 13.375 13.375 0 0 1 404 74.75 H 368"
+        fill="none" stroke="#DFF9FF" stroke-width="10.5" stroke-linecap="butt" stroke-linejoin="round"/>
+</svg>

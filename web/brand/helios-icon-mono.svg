@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="HELIOS Monochrome Icon">
+  <!-- Wafer contour with bottom primary flat -->
+  <path d="M 76 227.2 A 112 112 0 1 1 180 227.2 L 76 227.2 Z"
+        fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round"/>
+  <!-- Left geometric H pillar -->
+  <path d="M 74 62 H 96 A 5 5 0 0 1 101 67 V 185 A 5 5 0 0 1 96 190 H 74 A 5 5 0 0 1 69 185 V 158 H 76 V 153 H 69 V 99 H 76 V 94 H 69 V 67 A 5 5 0 0 1 74 62 Z"
+        fill="currentColor"/>
+  <!-- Right geometric H pillar -->
+  <path d="M 160 62 H 182 A 5 5 0 0 1 187 67 V 94 H 180 V 99 H 187 V 153 H 180 V 158 H 187 V 185 A 5 5 0 0 1 182 190 H 160 A 5 5 0 0 1 155 185 V 67 A 5 5 0 0 1 160 62 Z"
+        fill="currentColor"/>
+  <!-- Split optical beam crossbar framing the central focal dot -->
+  <rect x="97" y="120" width="21" height="12" rx="2" fill="currentColor"/>
+  <rect x="138" y="120" width="21" height="12" rx="2" fill="currentColor"/>
+  <circle cx="128" cy="126" r="5.5" fill="currentColor"/>
+</svg>

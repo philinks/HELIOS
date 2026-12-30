@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HELIOS — Photonic Wafer Layout Workbench</title>
+  <link rel="icon" href="/web/brand/helios-icon-16.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/web/css/studio.css" />
+</head>
+<body>
+  <div id="loadingSplash" class="loading-splash" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="loading-accent"></div>
+      <div class="loading-body">
+        <div class="brand-row">
+          <img class="brand-mark" src="/web/brand/helios-icon.svg" width="40" alt="" />
+          <div>
+            <div class="brand-title"><img class="helios-wordmark" src="/web/brand/helios-wordmark.svg" width="102" alt="HELIOS" /> <span class="version-pill" data-build-metadata></span></div>
+            <div class="brand-sub" data-i18n="splash.subtitle">Wafer Layout &amp; Die Placement Workbench</div>
+          </div>
+        </div>
+        <p class="splash-scope" data-i18n="positioning.summary">HELIOS arranges existing GDS dies on a wafer. It handles placement, layout checks and wafer-level GDS export. Device design and optical simulation are outside its scope.</p>
+        <div id="loadingMessage" class="loading-msg" data-i18n="splash.loading">Initializing workspace and loading device catalog…</div>
+        <div id="loadingProgress" class="loading-bar"><div class="loading-bar-fill"></div></div>
+        <button id="loadingRetryBtn" type="button" hidden data-i18n="common.retry">Retry</button>
+        <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+          <button type="button" class="lang-seg" data-startup-lang="en">EN</button>
+          <button type="button" class="lang-seg" data-startup-lang="zh">ZH</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="topbar-row">
+      <div class="brand-cluster">
+        <img class="brand-mark" src="/web/brand/helios-icon.svg" width="30" alt="" />
+        <div class="brand-text">
+          <span class="brand-name"><img class="helios-wordmark" src="/web/brand/helios-wordmark.svg" width="102" alt="HELIOS" /></span><small id="buildMetadata" data-build-metadata></small>
+          <button id="btnPresets" type="button" data-i18n="header.presets" aria-haspopup="dialog">Presets ▾</button>
+        </div>
+      </div>
+
+      <div class="header-group">
+        <input id="gdsFileInput" type="file" accept=".gds,.gdsii" multiple hidden />
+        <button id="btnImportGds" type="button" class="btn-teal" data-i18n="header.importGds" data-i18n-title="header.importGdsTip">+ Import GDS</button>
+        <button id="btnLoadDemo" type="button" data-i18n="header.loadDemo" data-i18n-title="header.loadDemoTip">Load Demo</button>
+        <button id="btnSiliconDemo" type="button" data-i18n="header.silicon" data-i18n-title="header.siliconTip">SiPh</button>
+        <button id="btnRescan" type="button" data-i18n="header.rescan" data-i18n-title="header.rescanTip">Rescan</button>
+      </div>
+
+      <span class="tb-sep" aria-hidden="true"></span>
+
+      <div class="header-group arrange-group">
+        <label class="inline-field" data-i18n-title="header.strategyTip">
+          <span data-i18n="header.strategy">Strategy</span>
+          <select id="strategySelect" aria-label="Layout strategy" data-i18n-aria-label="a11y.strategy">
+            <option value="family_center" data-i18n="strategy.family_center">Family Center</option>
+            <option value="wide_center" data-i18n="strategy.wide_center">Wide Center</option>
+          </select>
+        </label>
+        <label class="inline-field" data-i18n-title="header.modeTip">
+          <span data-i18n="header.mode">Mode</span>
+          <select id="arrangeModeSelect" aria-label="Arrange mode" data-i18n-aria-label="a11y.arrange">
+            <option value="fill" data-i18n="mode.fill">Fill Wafer</option>
+            <option value="balanced" data-i18n="mode.balanced">Balanced Mix</option>
+            <option value="once" data-i18n="mode.once">Place Once</option>
+          </select>
+        </label>
+        <button id="btnArrange" type="button" class="btn-primary" data-i18n="header.arrange" data-i18n-title="header.arrangeTip">Auto Arrange</button>
+      </div>
+
+      <span class="tb-spacer"></span>
+
+      <div class="header-group workflow-group">
+        <span id="saveStateBadge" class="status-pill" data-i18n="save.ready">Auto-save on</span>
+        <button id="btnSave" type="button" data-i18n="header.save" data-i18n-title="header.saveTip">Save</button>
+        <button id="btnCheck" type="button" data-i18n="header.check" data-i18n-title="header.checkTip">Check</button>
+        <button id="btnPreview" type="button" class="btn-accent" data-i18n="header.preview" data-i18n-title="header.previewTip">Preview</button>
+        <button id="btnExport" type="button" class="btn-ok" data-i18n="header.export" data-i18n-title="header.exportTip">Export</button>
+        <div class="appearance-tools">
+          <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="a11y.language">
+            <button type="button" class="lang-seg active" data-lang-btn="en">EN</button>
+            <button type="button" class="lang-seg" data-lang-btn="zh" title="Simplified Chinese">ZH</button>
+          </div>
+          <button id="themeToggle" type="button" class="utility-button" aria-label="Light theme" aria-pressed="false" title="Switch to light theme">
+            <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.5 14.2a8.8 8.8 0 0 1-10.7-10.7A8.8 8.8 0 1 0 20.5 14.2Z"/>
+            </svg>
+            <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
+            </svg>
+          </button>
+          <button id="shortcutHelpButton" type="button" class="utility-button" aria-label="Keyboard shortcuts" aria-haspopup="dialog" aria-controls="shortcutHelp" title="Keyboard shortcuts">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="2"/>
+              <path d="M6.5 10h.1m3.55 0h.1m3.55 0h.1m3.55 0h.1m-9 4h7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <!-- Left Sidebar: Device Catalog, Tag Filter, Area & Stats -->
+    <aside class="sidebar" aria-label="Device Catalog" data-i18n-aria-label="catalog.title">
+      <div class="panel-head">
+        <h2>
+          <span data-i18n="catalog.title">Devices</span>
+          <span id="catalogCount" class="count-badge">0</span>
+        </h2>
+        <div class="head-actions">
+          <button id="btnToggleFolders" type="button" class="btn-xs" data-i18n="catalog.toggleFolders">Fold</button>
+          <button id="btnClearCanvas" type="button" class="btn-xs btn-danger" data-i18n="header.clear" data-i18n-title="header.clearTip">Clear</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input id="catalogSearch" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="catalog.searchPlaceholder" aria-label="Search devices or tags" />
+      </div>
+
+      <div id="tagFilterBar" class="tag-filter-bar" hidden></div>
+
+      <div id="catalogMatchStatus" class="match-status" role="status" data-i18n="catalog.matchHint">Click a card to highlight same-source dies on wafer</div>
+
+      <div id="catalogList" class="catalog-list" tabindex="0"></div>
+
+      <div class="catalog-actions">
+        <button id="btnAddSelected" type="button" class="btn-primary" data-i18n="catalog.addSelected">+ Place Sel</button>
+        <button id="btnAddBatch" type="button" data-i18n="catalog.addBatch">+ Batch N</button>
+      </div>
+
+      <!-- Always-visible Wafer Area & Stats Card -->
+      <section class="stats-card" aria-label="Wafer Area and Statistics" data-i18n-aria-label="area.title">
+        <div id="areaMeterBlock" class="area-meter-block">
+          <div class="area-meter-head">
+            <span data-i18n="area.title">Safe Area Usage</span>
+            <span id="areaTotalBadge" class="area-total">—</span>
+          </div>
+          <div id="areaBarTrack" class="area-bar-track" role="img" aria-label="Used vs remaining wafer area" data-i18n-aria-label="a11y.area">
+            <div id="areaBarUsed" class="area-bar-used" style="width: 0%"></div>
+          </div>
+          <div id="areaReadout" class="area-readout">
+            <span class="area-used-text"><em data-i18n="area.used">Used</em>: <b id="areaUsedVal">0.00 mm² (0.0%)</b></span>
+            <span class="area-rem-text"><em data-i18n="area.remaining">Rem</em>: <b id="areaRemVal">—</b></span>
+          </div>
+          <div id="areaBlockedNote" class="area-blocked-note" hidden></div>
+          <div class="area-disclaimer" data-i18n="area.disclaimer">Remaining area includes gaps, keepouts &amp; fragmented space; not guaranteed placeable.</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stats.placed">Placed</span>
+            <strong id="statPlaced">0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stats.unplaced">Unplaced</span>
+            <strong id="statUnplaced">0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stats.outside">Outside</span>
+            <strong id="statOutside" class="num-ok">0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stats.overlaps">Overlaps</span>
+            <strong id="statOverlaps" class="num-ok">0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stats.gaps">Gap Viol</span>
+            <strong id="statGaps" class="num-ok">0</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stats.platformViol">Rules</span>
+            <strong id="statPlatformViol" class="num-ok">0</strong>
+          </div>
+        </div>
+
+        <details id="issuesPanel" class="issues-panel">
+          <summary id="issuesSummary" data-i18n="issues.none">No layout issues</summary>
+          <div id="issuesList" class="issues-list"></div>
+        </details>
+      </section>
+    </aside>
+
+    <!-- Center Stage: Wafer Canvas + SVG Hit Layer -->
+    <section class="canvas-pane" aria-label="Wafer Canvas" data-i18n-aria-label="a11y.canvas">
+      <div class="canvas-topbar">
+        <div class="canvas-tools">
+          <button id="btnSelectMode" type="button" class="btn-xs active-toggle" data-i18n="canvas.boxSelect" data-i18n-title="canvas.boxSelectTip">Box Select</button>
+          <button id="btnDetailMode" type="button" class="btn-xs" data-i18n="canvas.detailAuto" data-i18n-title="canvas.detailTip">Auto Contours</button>
+          <button id="btnLabelsToggle" type="button" class="btn-xs active-toggle" data-i18n="canvas.labelsOn" data-i18n-title="canvas.labelsTip">Labels</button>
+          <button id="btnZonesOverlay" type="button" class="btn-xs active-toggle" data-i18n="canvas.zonesOverlay" data-i18n-title="canvas.zonesOverlayTip">Zones</button>
+          <button id="btnFillOverlay" type="button" class="btn-xs active-toggle" data-i18n="canvas.fillOverlay" data-i18n-title="canvas.fillOverlayTip">Fill Layer</button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button id="btnUndo" type="button" class="btn-xs" data-i18n-title="canvas.undoTip" aria-label="Undo" data-i18n-aria-label="canvas.undoTip">↩</button>
+          <button id="btnRotate" type="button" class="btn-xs" data-i18n="canvas.rotate" data-i18n-title="canvas.rotateTip" aria-label="Rotate selected dies 90° counterclockwise" data-i18n-aria-label="canvas.rotateTip" aria-keyshortcuts="R">↺ 90°</button>
+          <button id="btnDuplicate" type="button" class="btn-xs" data-i18n="canvas.duplicate" data-i18n-title="canvas.duplicateTip">Duplicate</button>
+          <button id="btnFormCol" type="button" class="btn-xs" disabled data-i18n="canvas.formCol" data-i18n-title="canvas.formColTip">Form Col</button>
+          <button id="btnMergeHorizontal" type="button" class="btn-xs" data-feature-label="groups.merge" disabled>Merge Horizontal</button>
+          <button id="btnEditGroup" type="button" class="btn-xs" data-feature-label="groups.edit" disabled>Edit Group</button>
+          <button id="btnGroupFormCol" type="button" class="btn-xs" data-feature-label="groups.formCol" data-feature-title="groups.formColTip" data-feature-aria-label="groups.formColTip" disabled>Form Col</button>
+          <button id="btnSplitGroup" type="button" class="btn-xs" data-feature-label="groups.split" disabled>Split Group</button>
+          <button id="btnEditChip" type="button" class="btn-xs" disabled data-i18n="canvas.editChip" data-i18n-title="canvas.editChipTip">Inspect</button>
+          <button id="btnDelete" type="button" class="btn-xs btn-danger" disabled data-i18n="canvas.delete" data-i18n-title="canvas.deleteTip">Delete</button>
+          <label class="inline-check" data-i18n-title="canvas.livePushTip">
+            <input id="chkLivePush" type="checkbox" checked />
+            <span data-i18n="canvas.livePush">Live Push</span>
+          </label>
+          <span id="motionStatus" class="motion-status"></span>
+        </div>
+
+        <div class="canvas-tools right-tools">
+          <div class="mask-title-inline">
+            <label for="maskTitleInput" data-i18n="canvas.maskTitle">Title</label>
+            <input id="maskTitleInput" type="text" aria-describedby="maskTitleError" autocomplete="off" spellcheck="false" />
+            <button id="btnTitleVersion" type="button" class="btn-xs" data-feature-label="title.version">+Ver</button>
+            <button id="btnTitleDefault" type="button" class="btn-xs" data-feature-label="title.default">Default</button>
+          </div>
+          <span id="maskTitleError" class="field-error" role="status" hidden></span>
+          <label class="inline-field compact" data-i18n-title="canvas.snapTip">
+            <span data-i18n="canvas.snap">Snap</span>
+            <select id="snapSelect" aria-label="Grid snap" data-i18n-aria-label="canvas.snapTip">
+              <option value="0" data-i18n="common.off">Off</option>
+              <option value="1">1 µm</option>
+              <option value="5">5 µm</option>
+              <option value="10">10 µm</option>
+              <option value="50" selected>50 µm</option>
+              <option value="100">100 µm</option>
+              <option value="250">250 µm</option>
+            </select>
+          </label>
+          <div class="zoom-group">
+            <button id="btnZoomIn" type="button" class="btn-xs" aria-label="Zoom in" data-i18n-aria-label="shortcuts.zoomIn">+</button>
+            <button id="btnZoomOut" type="button" class="btn-xs" aria-label="Zoom out" data-i18n-aria-label="shortcuts.zoomOut">−</button>
+            <button id="btnZoomReset" type="button" class="btn-xs" data-i18n="canvas.fit" data-i18n-title="canvas.fitTip">Fit</button>
+            <span id="zoomBadge" class="zoom-badge">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="alertBanner" class="alert-banner" hidden role="alert">
+        <span id="alertBannerText"></span>
+        <div id="alertBannerActions" class="banner-actions"></div>
+      </div>
+
+      <div id="waferStage" class="wafer-stage">
+        <canvas id="waferCanvas" aria-hidden="true"></canvas>
+        <svg id="waferSvg" viewBox="-60000 -60000 120000 120000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive wafer layout stage" data-i18n-aria-label="a11y.stage"></svg>
+        <div id="fieldHandles" hidden aria-hidden="true">
+          <span class="field-readout"></span>
+        </div>
+        <div id="marqueeOverlay" class="canvas-overlay marquee" aria-hidden="true"></div>
+        <div id="colDraftOverlay" class="canvas-overlay col-draft" aria-hidden="true"></div>
+      </div>
+
+      <section id="fullLegendDrawer" class="full-legend-drawer" hidden aria-label="Full source color legend" data-i18n-aria-label="a11y.legend">
+        <div class="full-legend-head">
+          <strong id="fullLegendTitle" data-i18n="legend.drawerTitle">Source Legend</strong>
+          <span class="full-legend-hint" data-i18n="legend.clickToLocate">Click any source to highlight &amp; locate on wafer</span>
+          <div class="head-actions">
+            <button id="btnClearLegendHighlight" type="button" class="btn-xs" hidden data-i18n="legend.clearHighlight">Clear</button>
+            <button id="btnCloseFullLegend" type="button" class="btn-xs" aria-label="Close legend" data-i18n-aria-label="a11y.closeLegend">✕</button>
+          </div>
+        </div>
+        <div id="fullLegendGrid" class="full-legend-grid"></div>
+      </section>
+
+      <div class="canvas-legend">
+        <span id="waferRingLegend" class="ring-legend"></span>
+        <div id="deviceColorLegend" class="legend-scroll" role="list"></div>
+        <div class="legend-fixed">
+          <span class="legend-status-items">
+            <span><i class="dot dot-sel"></i><em data-i18n="legend.selected">Selected</em></span>
+            <span><i class="dot dot-match"></i><em data-i18n="legend.sameSource">Same Source</em></span>
+            <span><i class="dot dot-out"></i><em data-i18n="legend.keepout">Keepout</em></span>
+          </span>
+          <button id="btnToggleFullLegend" type="button" class="btn-xs legend-toggle-btn" aria-expanded="false">Legend (0) ▴</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Inspector -->
+    <aside class="inspector" data-extension-slot="inspector" aria-label="Layout Inspector" data-i18n-aria-label="a11y.inspector">
+      <!-- 1. Wafer Geometry Parameters -->
+      <section class="insp-section">
+        <div class="panel-head">
+          <h2 data-i18n="wafer.title">Wafer &amp; Safe Zone</h2>
+          <span id="safeRadiusBadge" class="safe-badge">R = 47.0 mm</span>
+        </div>
+
+        <div id="diameterQuick" class="size-choices" role="group" aria-label="Ø mm" data-i18n-aria-label="wafer.diameterMm"></div>
+        <div class="param-grid">
+          <div class="field">
+            <label for="diameterPreset" data-i18n="wafer.diameterPreset">Diameter Preset</label>
+            <select id="diameterPreset">
+              <option value="custom" data-i18n="wafer.custom">Custom…</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="diameterInput" data-i18n="wafer.diameterMm">Diameter (mm)</label>
+            <input id="diameterInput" type="number" min="1" step="any" value="100" />
+          </div>
+          <div class="field">
+            <label for="edgeExclusionInput" data-i18n="wafer.edgeExclusionMm">Edge Exclusion (mm)</label>
+            <input id="edgeExclusionInput" type="number" min="0" step="any" value="3" />
+          </div>
+          <div class="field">
+            <label for="gapInput" data-i18n="wafer.gapUm">Min Gap (µm)</label>
+            <input id="gapInput" type="number" min="0" step="any" value="100" />
+          </div>
+          <div class="field">
+            <label for="flatInput" data-i18n="wafer.flat">Bottom flat (mm)</label>
+            <input id="flatInput" type="number" min="0" step="any" value="0" data-i18n-title="wafer.flatTip" />
+          </div>
+          <div class="field">
+            <label for="exposureMode" data-i18n="wafer.exposure">Exposure area</label>
+            <select id="exposureMode">
+              <option value="wafer" data-i18n="wafer.full">Full wafer</option>
+              <option value="field" data-i18n="wafer.stepper">Stepper field</option>
+            </select>
+          </div>
+        </div>
+        <div id="fieldSettings" hidden>
+          <div class="param-grid">
+            <div class="field">
+              <label for="fieldWidth" data-i18n="wafer.width">Field width (mm)</label>
+              <input type="number" id="fieldWidth" min="0" step="any" value="22" />
+            </div>
+            <div class="field">
+              <label for="fieldHeight" data-i18n="wafer.height">Field height (mm)</label>
+              <input type="number" id="fieldHeight" min="0" step="any" value="33" />
+            </div>
+          </div>
+          <div class="size-choices" id="fieldSizes" role="group" aria-label="W × H (mm)" data-i18n-aria-label="a11y.field">
+            <button type="button" data-size="10,10">10 × 10</button>
+            <button type="button" data-size="20,20">20 × 20</button>
+            <button type="button" data-size="22,33" id="fieldPreset">22 × 33</button>
+            <button type="button" data-size="26,33">26 × 33</button>
+          </div>
+          <div class="head-actions" style="margin-top:6px">
+            <button class="btn-xs btn-teal" type="button" id="fieldFit" data-i18n="wafer.zoom">Fit field</button>
+            <button class="btn-xs" type="button" id="fieldSwap" data-i18n="wafer.swap">Swap W / H</button>
+            <span data-i18n="wafer.drag" class="size-hint">Drag edges or corners</span>
+          </div>
+        </div>
+        <div id="waferParamError" class="field-error" hidden role="alert"></div>
+        <div id="waferSummaryLine" class="subtle-line"></div>
+      </section>
+
+      <!-- 2. Columns & Width Controls -->
+      <section class="insp-section">
+        <div class="panel-head">
+          <h2 data-i18n="columns.title">Columns &amp; Packing</h2>
+          <div class="head-actions">
+            <button id="btnDrawCol" type="button" class="btn-xs" data-i18n="columns.draw">Draw Col</button>
+            <button id="btnColFromSel" type="button" class="btn-xs" data-i18n="columns.fromSel">From Sel</button>
+          </div>
+        </div>
+
+        <div id="selectedChipCard" class="chip-measure" hidden></div>
+
+        <div class="col-picker-row">
+          <span id="colContextLabel" class="col-context" data-i18n="columns.contextNone">Column</span>
+          <select id="columnSelect" aria-label="Active column" data-i18n-aria-label="a11y.column"></select>
+        </div>
+
+        <div id="columnCardHost"></div>
+
+        <div class="col-global-tools">
+          <label class="inline-check" data-i18n-title="columns.fitOnPackTip">
+            <input id="chkFitOnPack" type="checkbox" checked />
+            <span data-i18n="columns.fitOnPack">Center in usable area when packing</span>
+          </label>
+          <div class="btn-grid-2">
+            <button id="btnPackCols" type="button" disabled data-i18n="columns.packLR">Pack Cols L→R</button>
+            <button id="btnStackX" type="button" disabled data-i18n="columns.stackX">Align X Stack</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Die Color & Tags Styling -->
+      <details id="styleSection" class="insp-details">
+        <summary>
+          <span data-i18n="style.title">Colors &amp; Tags</span>
+          <span id="styleTargetBadge" class="mini-tag" data-i18n="style.noneSelected">None</span>
+        </summary>
+        <div id="styleEditorHost" class="details-body"></div>
+      </details>
+
+      <!-- 4. Platform Profile, Keepouts & Optical/Probe Access -->
+      <details id="platformSection" class="insp-details">
+        <summary>
+          <span data-i18n="platform.title">Platform &amp; Placement Rules</span>
+          <span id="platformBadge" class="mini-tag">generic</span>
+        </summary>
+        <div class="details-body">
+          <div class="field">
+            <label for="platformSelect" data-i18n="platform.profile">Constraint Preset</label>
+            <select id="platformSelect">
+              <option value="generic" data-i18n="platform.generic">Generic (0 street, all rots)</option>
+              <option value="sin" data-i18n="platform.sin">SiN — Passive Photonics</option>
+              <option value="sio2" data-i18n="platform.sio2">SiO₂ — Edge-Coupled Array</option>
+              <option value="soi" data-i18n="platform.soi">SOI — Electro-Optic Test</option>
+              <option value="inp" data-i18n="platform.inp">InP — Active Facet</option>
+              <option value="ln" data-i18n="platform.ln">LiNbO₃ — Modulator</option>
+              <option value="hybrid" data-i18n="platform.hybrid">Hybrid — EO/PIC Integration</option>
+            </select>
+          </div>
+
+          <div class="param-grid">
+            <div class="field">
+              <label for="streetXInput" data-i18n="platform.streetX">Street X (µm)</label>
+              <input id="streetXInput" type="number" min="0" step="any" value="0" />
+            </div>
+            <div class="field">
+              <label for="streetYInput" data-i18n="platform.streetY">Street Y (µm)</label>
+              <input id="streetYInput" type="number" min="0" step="any" value="0" />
+            </div>
+            <div class="field">
+              <label for="opticalUmInput" data-i18n="platform.opticalUm">Optical Access (µm)</label>
+              <input id="opticalUmInput" type="number" min="0" step="any" value="0" />
+            </div>
+            <div class="field">
+              <label for="probeUmInput" data-i18n="platform.probeUm">Probe Access (µm)</label>
+              <input id="probeUmInput" type="number" min="0" step="any" value="0" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="platform.allowedRots">Allowed Rotations</label>
+            <div id="platformRotsRow" class="rot-checks">
+              <label><input type="checkbox" data-plat-rot="0" checked /> 0°</label>
+              <label><input type="checkbox" data-plat-rot="1" checked /> 90°</label>
+              <label><input type="checkbox" data-plat-rot="2" checked /> 180°</label>
+              <label><input type="checkbox" data-plat-rot="3" checked /> 270°</label>
+            </div>
+          </div>
+
+          <div class="sub-block">
+            <div class="sub-head">
+              <span data-i18n="platform.keepouts">Keepout Rectangles (µm)</span>
+              <button id="btnAddKeepout" type="button" class="btn-xs" data-i18n="platform.addKeepout">+ Add</button>
+            </div>
+            <div id="keepoutList" class="compact-list"></div>
+          </div>
+
+          <div class="sub-block">
+            <div class="sub-head">
+              <span data-i18n="platform.deviceOverrides">Per-Source Access &amp; Rots</span>
+              <button id="btnResetPlatformOverrides" type="button" class="btn-xs btn-danger" data-i18n="platform.resetOverrides">Reset</button>
+            </div>
+            <div id="deviceOverrideHost"></div>
+          </div>
+
+          <div class="ext-note" data-i18n="platform.disclaimer">Illustrative constraint profiles only — not certified foundry PDKs or process rules.</div>
+        </div>
+      </details>
+
+      <!-- 5. Dummy Fill & Pattern Coverage -->
+      <details id="fillSection" class="insp-details">
+        <summary>
+          <span data-i18n="fill.title">Dummy Fill &amp; Coverage</span>
+          <span id="fillModeBadge" class="mini-tag" data-i18n="fill.off">Off</span>
+        </summary>
+        <div class="details-body">
+          <label class="inline-check">
+            <input id="fillEnabledInput" type="checkbox" />
+            <span data-i18n="fill.enableLabel">Enable mask line fill on preview &amp; export</span>
+          </label>
+
+          <div class="param-grid">
+            <div class="field">
+              <label for="fillPatternSelect" data-i18n="fill.pattern">Pattern</label>
+              <select id="fillPatternSelect">
+                <option value="horizontal" data-i18n="fill.horizontal">Horizontal</option>
+                <option value="vertical" data-i18n="fill.vertical">Vertical</option>
+                <option value="diagonal" data-i18n="fill.diagonal">Diagonal (+45°)</option>
+                <option value="staggered" data-i18n="fill.staggered">Staggered Dash</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fillLayerInput" data-i18n="fill.layer">Output Layer</label>
+              <input id="fillLayerInput" type="text" placeholder="auto (or L/D)" />
+            </div>
+            <div class="field">
+              <label for="fillWidthInput" data-i18n="fill.widthUm">Width (µm)</label>
+              <input id="fillWidthInput" type="number" min="0.1" step="any" value="5" />
+            </div>
+            <div class="field">
+              <label for="fillPitchInput" data-i18n="fill.pitchUm">Pitch (µm)</label>
+              <input id="fillPitchInput" type="number" min="0.2" step="any" value="100" />
+            </div>
+            <div class="field">
+              <label for="fillClearanceInput" data-i18n="fill.clearanceUm">Clearance (µm)</label>
+              <input id="fillClearanceInput" type="number" min="0" step="any" value="10" />
+            </div>
+            <div class="field" id="fillDashField">
+              <label for="fillDashInput" data-i18n="fill.dashUm">Dash (µm)</label>
+              <input id="fillDashInput" type="number" min="1" step="any" value="200" />
+            </div>
+            <div class="field" id="fillDutyField">
+              <label for="fillDutyInput" data-i18n="fill.duty">Duty (0–1)</label>
+              <input id="fillDutyInput" type="number" min="0.05" max="0.95" step="0.05" value="0.6" />
+            </div>
+          </div>
+
+          <div id="fillParamError" class="field-error" hidden role="alert"></div>
+
+          <div class="sub-block">
+            <div class="sub-head"><span data-i18n="fill.measureLayers">Measure Layers (null = All)</span></div>
+            <div id="measureLayersHost" class="layer-chips"></div>
+          </div>
+
+          <div class="sub-block">
+            <div class="sub-head"><span data-i18n="fill.avoidLayers">Avoid Layers (null = All)</span></div>
+            <div id="avoidLayersHost" class="layer-chips"></div>
+          </div>
+
+          <div id="coverageReportHost" class="coverage-report"></div>
+        </div>
+      </details>
+
+      <!-- 6. Extension Modules & Diagnostics (GET /api/modules, POST /api/modules/run) -->
+      <details id="modulesSection" class="insp-details">
+        <summary>
+          <span data-i18n="modules.title">Modules &amp; Diagnostics</span>
+          <span id="modulesCountBadge" class="mini-tag">0</span>
+        </summary>
+        <div id="modulesHost" class="details-body"></div>
+      </details>
+
+      <!-- 7. Preview & Export Delivery -->
+      <section class="insp-section delivery-section">
+        <div class="panel-head">
+          <h2 data-i18n="delivery.title">Preview &amp; Export</h2>
+          <span id="previewStateBadge" class="mini-tag warn" data-i18n="delivery.previewNeeded">Preview Required</span>
+        </div>
+        <div id="previewHashLine" class="hash-line" data-i18n="delivery.noPreview">Run Preview before exporting verified deliverables.</div>
+        <button id="showExportFolder" type="button" data-i18n="delivery.openExport" hidden>Open export folder</button>
+        <div id="artifactList" class="artifact-list"></div>
+      </section>
+      <details class="insp-section">
+        <summary data-feature-label="spacing.heading">Column Spacing</summary>
+        <div class="details-body">
+          <label class="feature-field"><span data-feature-label="spacing.layers">Clearance layers (layer/datatype)</span>
+            <input id="columnSpacingLayers" list="featureSourceLayers" placeholder="1/0, 2/0" type="text" />
+          </label>
+          <div id="columnSpacingReport" aria-live="polite"></div>
+          <button id="btnColumnSpacingCsv" type="button" class="btn-xs" data-feature-label="spacing.csv" disabled>Download spacing CSV</button>
+        </div>
+      </details>
+      <div class="insp-section">
+        <label class="inline-check"><input id="writeTitleToGds" type="checkbox" />
+          <span data-feature-label="title.writeGds">Write auxiliary GDS text</span>
+        </label>
+        <label class="feature-field"><span data-feature-label="frame.layer">Frame layer (layer/datatype)</span>
+          <input id="frameLayer" list="featureSourceLayers" placeholder="1/0" type="text" />
+        </label>
+        <button id="btnCheckFrame" type="button" class="btn-xs" data-feature-label="frame.check" disabled>Check existing frame</button>
+        <output id="frameResult" aria-live="polite"></output>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <button id="btnToggleConsole" type="button" class="footer-btn" data-i18n="footer.logShow">Log ↑</button>
+    <span id="footerActivity" class="footer-activity"></span>
+    <span id="footerWaferInfo" class="footer-meta"></span>
+  </footer>
+  <pre id="consoleLog" class="console-drawer" hidden></pre>
+
+  <!-- Context Menu -->
+  <div id="ctxMenu" class="ctx-menu" role="menu"></div>
+
+  <!-- File Drop Overlay -->
+  <div id="fileDropOverlay" class="file-drop-overlay" aria-hidden="true" data-i18n="drop.hint">Drop .gds files to import into workspace</div>
+
+  <section id="fileNotice" class="file-notice" aria-live="polite" hidden>
+    <div class="file-notice-header">
+      <strong id="fileStatus"></strong>
+      <button type="button" id="closeFileNotice" data-i18n-title="common.close" title="Close">×</button>
+    </div>
+    <div id="fileLocation" dir="ltr"></div>
+    <div class="file-notice-actions">
+      <button type="button" id="showFile" data-i18n="delivery.show">Show in folder</button>
+      <button type="button" id="getGds" class="btn-accent" data-i18n="delivery.getGds">Download GDS</button>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Chip Inspect / Edit Modal -->
+  <datalist id="featureSourceLayers"></datalist>
+  <dialog id="groupEditor" class="studio-dialog" aria-labelledby="groupEditorTitle">
+    <form id="groupEditorForm" method="dialog">
+      <h3 id="groupEditorTitle" data-feature-label="groups.edit">Edit Group</h3>
+      <label class="feature-field"><span data-feature-label="groups.name">Group name</span>
+        <input id="groupName" required maxlength="160" type="text" />
+      </label>
+      <div id="groupMemberOffsets"></div>
+      <p id="groupEditorError" class="field-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="groupEditorClose" type="button" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" class="btn-primary" data-i18n="common.apply">Apply</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="chipModal" class="studio-dialog" aria-labelledby="chipModalTitle">
+    <form id="chipModalForm" method="dialog">
+      <div class="dialog-head">
+        <h3 id="chipModalTitle" data-i18n="chipModal.title">Die Properties</h3>
+        <button type="button" id="chipModalClose" class="btn-xs">✕</button>
+      </div>
+      <div id="chipModalMeta" class="chip-meta-box"></div>
+      <label class="feature-field"><span data-feature-label="chip.source">Source GDS</span>
+        <select id="cmSource"></select>
+      </label>
+      <div class="param-grid">
+        <div class="field">
+          <label for="cmX" data-i18n="chipModal.xUm">Center X (µm)</label>
+          <input id="cmX" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="cmY" data-i18n="chipModal.yUm">Center Y (µm)</label>
+          <input id="cmY" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="cmRot" data-i18n="chipModal.rot">Rotation (CCW)</label>
+          <select id="cmRot">
+            <option value="0">0°</option>
+            <option value="1">90°</option>
+            <option value="2">180°</option>
+            <option value="3">270°</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cmCol" data-i18n="chipModal.column">Column</label>
+          <select id="cmCol"></select>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="chipModalCancel" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" class="btn-primary" data-i18n="common.apply">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Generic Confirm / Prompt Dialog -->
+  <dialog id="promptDialog" class="studio-dialog" aria-labelledby="promptTitle">
+    <form id="promptForm" method="dialog">
+      <h3 id="promptTitle"></h3>
+      <p id="promptBody" class="dialog-body"></p>
+      <input id="promptInput" type="text" hidden />
+      <div class="dialog-foot">
+        <button type="button" id="promptCancel" data-i18n="common.cancel">Cancel</button>
+        <button type="submit" id="promptConfirm" class="btn-primary" data-i18n="common.confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="shortcutHelp" class="studio-dialog" aria-labelledby="shortcutHelpTitle">
+    <div class="dialog-head">
+      <h2 id="shortcutHelpTitle" data-i18n="shortcuts.title">Keyboard shortcuts</h2>
+    </div>
+    <div id="shortcutHelpBody"></div>
+    <div class="dialog-foot">
+      <button id="shortcutHelpClose" type="button" class="btn-primary" data-i18n="common.close" autofocus>Close</button>
+    </div>
+  </dialog>
+  <div class="utility-status-stack">
+    <div id="shortcutStatus" class="utility-status" role="status" aria-live="polite"></div>
+    <div id="themeStatus" class="utility-status" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="/web/js/app.js"></script>
+  <dialog id="presetDialog" aria-labelledby="presetTitle">
+    <div class="preset-head"><h2 id="presetTitle"></h2><button type="button" id="closePresets" data-i18n="common.close">Close</button></div>
+    <p id="presetHelp"></p>
+    <button type="button" id="presetHistory" hidden></button>
+    <div id="presetGrid"></div>
+    <div id="presetFoot" role="status"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,84 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+.pytest_cache/
+build/
+dist/
+target/
+workspace/
+demo workspace/
+showcase workspaces/
+/Wafer Studio.exe
+/setup.exe
+/_runtime/
+/Local/
+
+# The six local viewing copies also live under docs/media in the repository.
+/HELIOS-Demo*.gif
+/HELIOS-Demo*.mp4
+
+# Local design data and exported layouts. Only the synthetic examples belong here.
+*.[gG][dD][sS]
+*.[gG][dD][sS][iI][iI]
+*.[oO][aA][sS]
+*.wafer.json
+**/exports/
+!/examples/gds/Hybrid/photonic-electrical-test.gds
+!/examples/gds/Hybrid/reused-test-sites.gds
+!/examples/gds/InP/directional-coupler.gds
+!/examples/gds/InP/disk-resonator.gds
+!/examples/gds/Lithium-Niobate/facet-test-coupon.gds
+!/examples/gds/Lithium-Niobate/racetrack-filter.gds
+!/examples/gds/SOI/awg-schematic.gds
+!/examples/gds/SOI/test-die.gds
+!/examples/gds/SOI/waveguide-crossings.gds
+!/examples/gds/SiN/ring-bank.gds
+!/examples/gds/SiN/spiral-delay-line.gds
+!/examples/gds/SiN/test-die.gds
+!/examples/gds/SiO2/grating-test-array.gds
+!/examples/gds/SiO2/mach-zehnder.gds
+!/examples/mpw/gds/MPW/coupler-bank.gds
+!/examples/mpw/gds/MPW/dual-ring.gds
+!/examples/mpw/gds/MPW/folded-delay.gds
+!/examples/mpw/gds/MPW/mmi-tree.gds
+!/examples/mpw/gds/MPW/mzi.gds
+!/examples/mpw/gds/MPW/ring-bank.gds
+!/examples/showcase/AWG.gds
+!/examples/showcase/AWGR.gds
+!/examples/showcase/DC.gds
+!/examples/showcase/Delay.gds
+!/examples/showcase/Ring.gds
+!/examples/showcase/Y-branch.gds
+!/examples/silicon/gds/SiPh/coupler-bank.gds
+!/examples/silicon/gds/SiPh/dual-ring.gds
+!/examples/silicon/gds/SiPh/folded-delay.gds
+!/examples/silicon/gds/SiPh/mmi-tree.gds
+!/examples/silicon/gds/SiPh/mzi.gds
+!/examples/silicon/gds/SiPh/ring-bank.gds
+
+# Virtual environments, packaging outputs and local settings
+.env
+.env.*
+*.log
+*.exe
+!/HELIOS.exe
+*.pyd
+*.dll
+*.whl
+*.zip
+*.pdb
+*.user
+.vscode/
+.idea/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Earlier local media tooling. The current demo uses the helios_* modules.
+/scripts/media/motion.mjs
+/scripts/media/cut_promo.py
+/scripts/media/edit_*.mjs
+/scripts/media/practice_*.mjs
+/scripts/media/spot_*.mjs

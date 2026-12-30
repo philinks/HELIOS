@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="HELIOS Wafer Layout Icon">
+  <defs>
+    <radialGradient id="heliosWaferBg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#132642"/>
+      <stop offset="68%" stop-color="#09111E"/>
+      <stop offset="100%" stop-color="#060C16"/>
+    </radialGradient>
+    <linearGradient id="heliosRim" x1="18%" y1="8%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#DFF9FF"/>
+      <stop offset="45%" stop-color="#7EE3D6"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="heliosPillarLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFF9FF"/>
+      <stop offset="55%" stop-color="#9EF0E6"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="heliosPillarRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFF9FF"/>
+      <stop offset="48%" stop-color="#7EE3D6"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="heliosBeamGlow" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#7EE3D6" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#DFF9FF" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#7EE3D6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="heliosBeamCore" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#7EE3D6"/>
+      <stop offset="50%" stop-color="#DFF9FF"/>
+      <stop offset="100%" stop-color="#7EE3D6"/>
+    </linearGradient>
+    <radialGradient id="heliosFocusHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5E52" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FF5E52" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Primary wafer disk with bottom primary flat -->
+  <path d="M 76 227.2 A 112 112 0 1 1 180 227.2 L 76 227.2 Z"
+        fill="url(#heliosWaferBg)" stroke="url(#heliosRim)" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Subtle inner safe-zone wafer contour (negative-space cue) -->
+  <path d="M 85 213.8 A 96 96 0 1 1 171 213.8 L 85 213.8 Z"
+        fill="none" stroke="#7EE3D6" stroke-opacity="0.24" stroke-width="2.2" stroke-dasharray="7 6"/>
+
+  <!-- Illuminated primary flat baseline -->
+  <line x1="84" y1="220.5" x2="172" y2="220.5" stroke="#7EE3D6" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+
+  <!-- Horizontal optical beam aura piercing the wafer -->
+  <line x1="40" y1="126" x2="216" y2="126" stroke="url(#heliosBeamGlow)" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Left geometric H pillar (aligned photonic die column) -->
+  <path d="M 74 60 H 96 A 6 6 0 0 1 102 66 V 186 A 6 6 0 0 1 96 192 H 74 A 6 6 0 0 1 68 186 V 159 H 75 V 154 H 68 V 100 H 75 V 95 H 68 V 66 A 6 6 0 0 1 74 60 Z"
+        fill="url(#heliosPillarLeft)"/>
+
+  <!-- Right geometric H pillar (aligned photonic die column) -->
+  <path d="M 160 60 H 182 A 6 6 0 0 1 188 66 V 95 H 181 V 100 H 188 V 154 H 181 V 159 H 188 V 186 A 6 6 0 0 1 182 192 H 160 A 6 6 0 0 1 154 186 V 66 A 6 6 0 0 1 160 60 Z"
+        fill="url(#heliosPillarRight)"/>
+
+  <!-- Subtle internal waveguide spine lines on both columns -->
+  <line x1="89" y1="72" x2="89" y2="180" stroke="#09111E" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="167" y1="72" x2="167" y2="180" stroke="#09111E" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Precision optical crossbar of H -->
+  <rect x="96" y="120" width="64" height="12" rx="2" fill="url(#heliosBeamCore)"/>
+  <line x1="54" y1="126" x2="202" y2="126" stroke="#DFF9FF" stroke-width="3.2" stroke-linecap="round" stroke-opacity="0.92"/>
+
+  <!-- Restrained coral optical focal point -->
+  <circle cx="128" cy="126" r="11" fill="url(#heliosFocusHalo)"/>
+  <circle cx="128" cy="126" r="5" fill="#FF5E52"/>
+  <circle cx="128" cy="126" r="1.8" fill="#DFF9FF"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "productName": "HELIOS",
+  "version": "0.3.2",
+  "identifier": "org.waferstudio.app",
+  "build": { "frontendDist": "startup" },
+  "app": {
+    "windows": [],
+    "security": { "capabilities": [] }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico"]
+  }
+}

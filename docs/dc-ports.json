@@ -1,0 +1,8 @@
+{
+  "ports": [
+    {"side": "left", "layer": 1, "datatype": 0, "y_um": -850, "width_um": 38},
+    {"side": "left", "layer": 1, "datatype": 0, "y_um": 850, "width_um": 38},
+    {"side": "right", "layer": 1, "datatype": 0, "y_um": -850, "width_um": 38},
+    {"side": "right", "layer": 1, "datatype": 0, "y_um": 850, "width_um": 38}
+  ]
+}

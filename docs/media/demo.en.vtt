@@ -1,0 +1,98 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.460 line:80% align:center
+Arrange 20 device types on a wafer
+
+2
+00:00:02.500 --> 00:00:04.960 line:80% align:center
+Change diameter and arrange again
+
+3
+00:00:05.000 --> 00:00:06.960 line:80% align:center
+Rotate the AWGR 90° counterclockwise
+
+4
+00:00:07.000 --> 00:00:08.960 line:80% align:center
+Check the new orientation
+
+5
+00:00:09.000 --> 00:00:10.960 line:80% align:center
+Select three dies and click Align X Stack
+
+6
+00:00:11.000 --> 00:00:12.460 line:80% align:center
+Click Fit Min Width
+
+7
+00:00:12.500 --> 00:00:13.960 line:80% align:center
+Select C and click Compact Col
+
+8
+00:00:14.000 --> 00:00:15.460 line:80% align:center
+Inspect the new gaps in column C
+
+9
+00:00:15.500 --> 00:00:17.960 line:80% align:center
+Box-select the pair below the columns
+
+10
+00:00:18.000 --> 00:00:20.460 line:80% align:center
+Click Merge Horizontal
+
+11
+00:00:20.500 --> 00:00:23.460 line:80% align:center
+Drag the group into column B
+
+12
+00:00:23.500 --> 00:00:25.960 line:80% align:center
+Release to widen B and shift C
+
+13
+00:00:26.000 --> 00:00:27.460 line:80% align:center
+Open Presets for a new MPW layout
+
+14
+00:00:27.500 --> 00:00:28.960 line:80% align:center
+Choose SiPh · Layout lab
+
+15
+00:00:29.000 --> 00:00:30.460 line:80% align:center
+Choose Stepper field
+
+16
+00:00:30.500 --> 00:00:31.960 line:80% align:center
+Click Fit field
+
+17
+00:00:32.000 --> 00:00:34.960 line:80% align:center
+Drag the right handle to resize the field
+
+18
+00:00:35.000 --> 00:00:36.960 line:80% align:center
+Click Auto Arrange
+
+19
+00:00:37.000 --> 00:00:38.960 line:80% align:center
+Inspect the 28 placed dies
+
+20
+00:00:39.000 --> 00:00:40.960 line:80% align:center
+Set the title and click Check
+
+21
+00:00:41.000 --> 00:00:43.460 line:80% align:center
+Preview the layout and its boundaries
+
+22
+00:00:43.500 --> 00:00:45.960 line:80% align:center
+Export the GDS and supporting files
+
+23
+00:00:46.000 --> 00:00:48.460 line:80% align:center
+Read the same-X gap in column 1
+
+24
+00:00:48.500 --> 00:00:50.960 line:80% align:center
+Download and keep all four files
+

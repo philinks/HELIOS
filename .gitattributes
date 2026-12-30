@@ -1,0 +1,7 @@
+# Preserve the bytes of the reviewed checkout, including lockfiles and fixtures.
+* -text
+*.gds binary
+*.ico binary
+*.png binary
+*.gif binary
+*.mp4 binary

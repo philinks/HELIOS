@@ -1,0 +1,82 @@
+{
+  "devices": [
+    {
+      "raw_source": "SiPh/dual-ring.gds",
+      "name": "Dual ring",
+      "name_en": "Dual ring",
+      "name_zh": "双微环",
+      "width_um": 400,
+      "height_um": 150,
+      "source_sha256": "cbd5b7298e639740bb604199ec922d3683c60e4a2808a82d45b46ef8b754772d",
+      "allowed_rots": [
+        0,
+        2
+      ]
+    },
+    {
+      "raw_source": "SiPh/mzi.gds",
+      "name": "MZI",
+      "name_en": "MZI",
+      "name_zh": "马赫-曾德尔干涉仪",
+      "width_um": 600,
+      "height_um": 180,
+      "source_sha256": "bcfcd90340dfadd22a1c65d232cdb475bb95a3d6560e46553ce089ed3398f153",
+      "allowed_rots": [
+        0,
+        2
+      ]
+    },
+    {
+      "raw_source": "SiPh/mmi-tree.gds",
+      "name": "1 × 4 MMI",
+      "name_en": "1 × 4 MMI",
+      "name_zh": "1 × 4 多模干涉分束器",
+      "width_um": 800,
+      "height_um": 240,
+      "source_sha256": "bb29d606eda212a4f06dff3f26a9fe02c8fe9bbf120d3a44daa00a7752139b7a",
+      "allowed_rots": [
+        0,
+        2
+      ]
+    },
+    {
+      "raw_source": "SiPh/coupler-bank.gds",
+      "name": "Coupler bank",
+      "name_en": "Coupler bank",
+      "name_zh": "定向耦合器组",
+      "width_um": 900,
+      "height_um": 420,
+      "source_sha256": "ccf64e8f8983e133be3e1fdc792cc4670625cb8e18623e255100c14aa6daf5b3",
+      "allowed_rots": [
+        0,
+        2
+      ]
+    },
+    {
+      "raw_source": "SiPh/folded-delay.gds",
+      "name": "Folded delay",
+      "name_en": "Folded delay",
+      "name_zh": "折返延迟线",
+      "width_um": 1200,
+      "height_um": 540,
+      "source_sha256": "1b9347d5de13ae74c82159b3e719293f6724af4ccc9f8372f2256896bb32b559",
+      "allowed_rots": [
+        0,
+        2
+      ]
+    },
+    {
+      "raw_source": "SiPh/ring-bank.gds",
+      "name": "Ring bank",
+      "name_en": "Ring bank",
+      "name_zh": "微环阵列",
+      "width_um": 1500,
+      "height_um": 640,
+      "source_sha256": "13a9bc45d8fe940821ac25a8e6d91e8d7d5d8e462394d01900e81f0978b80845",
+      "allowed_rots": [
+        0,
+        2
+      ]
+    }
+  ]
+}

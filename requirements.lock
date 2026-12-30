@@ -1,0 +1,5 @@
+# HELIOS runtime lock, CPython 3.12/3.13/3.14 on Windows x64.
+klayout==0.30.8 \
+    --hash=sha256:7ff36de2d1cac859a4aff15d7ec18ad47a438c92247fe6d1431674f68fbcda66 \
+    --hash=sha256:3edc4bcf10a8fac0e24d39de718b9483f40993d0c94be1a2100add74a423d258 \
+    --hash=sha256:82e12d007c4cb05e7bd0a06e411dde8334280286f3a8aea7c6209f24b6dbf759

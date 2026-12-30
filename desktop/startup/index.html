@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HELIOS</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--boot-bg:#0b1626;--boot-text:#f1f7ff;--boot-muted:#a5bed5;
+--boot-track:#1c354a;--boot-sky:#38bdf8;--boot-teal:#2dd4bf;background:var(--boot-bg)}
+:root[data-theme="light"]{color-scheme:light;--boot-bg:#f2f6fa;--boot-text:#142739;
+--boot-muted:#3d586d;--boot-track:#d5e3ec;--boot-sky:#0875a1;--boot-teal:#09796d}
+body{background:transparent;color:var(--boot-text);display:grid;place-items:center;min-height:100vh;margin:0;
+font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+main{text-align:center;width:min(260px,90vw)}
+h1{font-weight:600;margin:18px 0 9px;letter-spacing:-.6px;font-size:29px}
+:root[data-theme="light"] h1 img{filter:brightness(0) saturate(100%) opacity(.84)}
+small{display:block;color:var(--boot-muted);margin-bottom:10px}
+p{color:var(--boot-muted);margin:0 0 27px;font-size:14px}
+p span{display:block;margin-top:4px}
+.track{background:var(--boot-track);width:100%;height:3px;overflow:hidden;border-radius:2px}
+.track:after{content:"";display:block;background:linear-gradient(90deg,var(--boot-sky),var(--boot-teal));width:45%;height:100%;animation:move 1.35s ease-in-out infinite alternate}
+@keyframes move{to{transform:translateX(122%)}}
+@media(prefers-reduced-motion:reduce){.track:after{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<main role="status">
+<img src="brand/helios-icon.svg" width="76" height="76" alt="">
+<h1><img src="brand/helios-wordmark.svg" width="150" alt="HELIOS"></h1>
+<small id="buildMetadata"></small>
+<p>正在启动本地排版引擎…<span lang="en">Starting the local layout engine…</span></p>
+<div class="track" aria-hidden="true"></div>
+</main>
+</body>
+</html>
