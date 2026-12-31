@@ -1,6 +1,6 @@
 # HELIOS media · 0.3.2
 
-[Project](../../README.md) · [中文首页](../../README.zh-CN.md) · [Example library](../../examples/README.md) · [Offline player](../../docs/media/index.html)
+[English Home](../../README.en.md) · [中文首页](../../README.md) · [Example library](../../examples/README.md) · [Offline player](../../docs/media/index.html)
 
 After extracting the source package, open `docs/media/index.html` in a browser. Switch language, quality or chapter without a server. GitHub may display the HTML source when you follow the link online. The files below work independently.
 

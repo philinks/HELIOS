@@ -1,6 +1,6 @@
 # Windows setup, desktop build and troubleshooting
 
-[简体中文](build-and-troubleshooting.zh-CN.md) · [Home](../README.md) · [API and CLI](api-and-cli.md)
+[简体中文](build-and-troubleshooting.zh-CN.md) · [Home](../README.en.md) · [API and CLI](api-and-cli.md)
 
 ## Run from source
 

@@ -1,6 +1,6 @@
 # Windows 安装、构建与排错
 
-[English](build-and-troubleshooting.md) · [中文首页](../README.zh-CN.md) · [接口与命令行](api-and-cli.zh-CN.md)
+[English](build-and-troubleshooting.md) · [中文首页](../README.md) · [接口与命令行](api-and-cli.zh-CN.md)
 
 ## 从源码运行
 
