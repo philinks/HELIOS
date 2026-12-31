@@ -1,8 +1,10 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="web/brand/helios-wordmark.svg" /><img src="web/brand/helios-wordmark-dark.svg" height="34" alt="HELIOS" /></picture>
 
+### HELIOS — Wafer Die Arrangement Studio (GDSII Wafer Layout & MPW Workbench)
+
 **[简体中文](README.md) · English** · **v0.3.2 Public Preview** · **MIT License**
 
-> **Local-first wafer & exposure-field GDS layout workbench — combining multi-mode auto-placement, complete-edge geometric readback, and deterministic AI Agent collaboration.**
+> **Local-first GDSII wafer layout, die placement & MPW exposure-field arrangement workbench** — combining multi-mode auto-placement, rigid-group editing, optional dummy fill, complete-edge geometric readback, and deterministic AI Agent collaboration.
 
 HELIOS places existing GDS dies onto a full wafer (round or with primary flat) or a single exposure field. Combine automated multi-mode placement with interactive rigid-group and column editing, optional mask dummy fill, and atomic four-file export backed by independent write-then-readback verification — completely offline, with zero cloud dependency.
 

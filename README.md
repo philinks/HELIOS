@@ -1,8 +1,10 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="web/brand/helios-wordmark.svg" /><img src="web/brand/helios-wordmark-dark.svg" height="34" alt="HELIOS" /></picture>
 
+### HELIOS · 晶圆排片与 GDS 拼版工作台（Wafer Die Arrangement Studio）
+
 **简体中文 · [English](README.en.md)** · **v0.3.2 公开预览版** · **MIT 开源许可**
 
-> **本地优先的晶圆与单曝光场 GDS 排版工作台 —— 融合多模式自动排片、全边几何回读校验与确定性 AI Agent 协同能力。**
+> **面向硅光、光芯片与半导体 MPW 的本地晶圆排片 / GDS 拼版工具** —— 融合整片与单曝光场自动排片、刚性组合精调、掩膜冗余填充、写盘全边几何回读与确定性 AI Agent 协同能力。
 
 HELIOS 将已有的 GDS 芯片排布到整片晶圆（圆片或带主平边）或单个曝光场中，把多模式自动排片、刚性组合交互精调、可选掩膜冗余线填充，以及基于写盘回读的原子四件套导出整合在同一套纯本地工具里——无需联网、零云端依赖、私有版图永不离机。
 
