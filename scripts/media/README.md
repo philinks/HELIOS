@@ -1,4 +1,4 @@
-# HELIOS media · 0.3.2
+# HELIOS media · main
 
 [English Home](../../README.en.md) · [中文首页](../../README.md) · [Example library](../../examples/README.md) · [Offline player](../../docs/media/index.html)
 
@@ -11,7 +11,15 @@ After extracting the source package, open `docs/media/index.html` in a browser. 
 | English | [HD](../../docs/media/demo.mp4) · [4K](../../docs/media/demo-4k.mp4) · [Captions](../../docs/media/demo.en.vtt) | [GIF](../../docs/media/demo.gif) | [Video](../../docs/media/walkthrough.mp4) · [Captions](../../docs/media/walkthrough.en.vtt) |
 | 简体中文 | [高清](../../docs/media/demo-zh-CN.mp4) · [4K](../../docs/media/demo-4k-zh-CN.mp4) · [字幕](../../docs/media/demo.zh-CN.vtt) | [动图](../../docs/media/demo-zh-CN.gif) | [教程](../../docs/media/walkthrough-zh-CN.mp4) · [字幕](../../docs/media/walkthrough.zh-CN.vtt) |
 
-[Column gestures](../../docs/media/columns.gif) · [列操作](../../docs/media/columns-zh-CN.gif) · [Wafer sizes](../../docs/media/wafer-sizes.gif) · [切换直径](../../docs/media/wafer-sizes-zh-CN.gif)
+### Five bilingual GIF pairs
+
+| English / 简体中文 | One loop | Where to use it |
+| --- | ---: | --- |
+| [hero-demo](../../docs/media/hero-demo.gif) / [首页全流程](../../docs/media/hero-demo-zh-CN.gif) | 20.41 s | README opening overview, from full wafer to MPW and downloads |
+| [demo](../../docs/media/demo.gif) / [短循环](../../docs/media/demo-zh-CN.gif) | 12.00 s | Original short preview for the offline player |
+| [mpw-field](../../docs/media/mpw-field.gif) / [单曝光场](../../docs/media/mpw-field-zh-CN.gif) | 8.60 s | README detail showing handle resize, auto-arrange and preview, ending at the export click |
+| [columns](../../docs/media/columns.gif) / [列操作](../../docs/media/columns-zh-CN.gif) | 8.65 s | README and guide showing widening, automatic narrowing, packing and undo |
+| [wafer-sizes](../../docs/media/wafer-sizes.gif) / [切换直径](../../docs/media/wafer-sizes-zh-CN.gif) | 7.80 s | Guide showing diameter changes and rearrangement |
 
 [Dark](../../docs/media/hero-4k.png) · [Light](../../docs/media/workbench-light.png) · [MPW](../../docs/media/stepper-4k.png) · [Custom field](../../docs/media/custom-field.png)
 
@@ -149,29 +157,49 @@ Review the matching `walkthrough.en.vtt` and `walkthrough.zh-CN.vtt` from the tw
 & $py -B -X utf8 scripts/media/build_player.py --check
 ```
 
+### Timing the GIFs on `main`
+
+For each language, use the corresponding 1080p `demo.mp4` or `demo-zh-CN.mp4` as the source. For `hero-demo*`, speed up the full 51 s cut by 2.5×. For `mpw-field*`, trim **29.5 s–45.0 s** in the original timeline, crop to the workbench GUI and play at 1.8×. Keep the separate 12 s `demo*` GIFs. GIF delays are quantized to hundredths of a second, so use the measured loop times above.
+
+The column and diameter loops retain the decoded frames of the `v0.3.2` tag. After the teaching GIF encode, use these frame delays in milliseconds for either language to match `main` playback.
+
+- `columns*` — `800, 230, 1140, 230, 1140, 230, 1360, 230, 1360, 150, 150, 150, 680, 800`
+- `wafer-sizes*` — `650, 1300, 1300, 1300, 1300, 1300, 650`
+
 ## File checks
 
-The sizes and hashes in this table refer to the checked-in files. Run `Get-FileHash -Algorithm SHA256` on a local copy to compare it.
+These 24 media assets reflect the current `main` checkout. The `v0.3.2` Release tag archives retain the original pre-speedup files and hashes for `columns*` (19 s) and `wafer-sizes*` (21 s). The `hero-demo*` and `mpw-field*` pairs were added after the tag. Use the matching revision when comparing files.
 
-| Asset | Bytes | SHA-256 |
-| --- | ---: | --- |
-| [columns-zh-CN.gif](../../docs/media/columns-zh-CN.gif) | 812,459 | `8ca847d12aca00085de475e937d5e6fc102979f45859bda6f8dab6dd7e375faa` |
-| [columns.gif](../../docs/media/columns.gif) | 819,845 | `02680e924268736545c0fb9bbb087cf6d800a30e2ce217013e02a243e320d765` |
-| [custom-field.png](../../docs/media/custom-field.png) | 807,092 | `0bbcca6c5f4bc055ccdb9e3ae406610c96b0a83fa58c86607bd898e18d02205f` |
-| [demo-4k-zh-CN.mp4](../../docs/media/demo-4k-zh-CN.mp4) | 14,795,962 | `b1f7700d1862104d3a93a39bca5744733be9880304790008d1fedda616076028` |
-| [demo-4k.mp4](../../docs/media/demo-4k.mp4) | 14,442,711 | `79a2d38edbb31adff67fad7c21161b10dd56f75312b63dbe245a308a3f65b395` |
-| [demo-zh-CN.gif](../../docs/media/demo-zh-CN.gif) | 1,921,477 | `9942d325fcb420b9da6cf7f1875c2d0ff6d88dc49ef6d984760bbd02b5ab2229` |
-| [demo-zh-CN.mp4](../../docs/media/demo-zh-CN.mp4) | 6,215,812 | `68a97af5be6f36cd68c5391932068e318050e4255dddb0f379a5e34358b69e06` |
-| [demo.en.vtt](../../docs/media/demo.en.vtt) | 2,175 | `9406c217cb5af3663c3ce6880e653b7267501ba1f4d95d8e966b679f90ae68d2` |
-| [demo.gif](../../docs/media/demo.gif) | 1,889,329 | `8d6a9c21cbc20e6764cd1b3260e1aeaee8f708440524089e46f52a40712796f5` |
-| [demo.mp4](../../docs/media/demo.mp4) | 6,252,641 | `c8aabb5b8ef873ce36e4849b70f1e0d121ed7789638f22ba319c67eb89e529cd` |
-| [demo.zh-CN.vtt](../../docs/media/demo.zh-CN.vtt) | 2,195 | `3406780cf516db976a724c5cd6f1056b7b770c7b17f1b4fe04829fe8f72663d4` |
-| [hero-4k.png](../../docs/media/hero-4k.png) | 1,298,628 | `bafa2e2831c0ea6fb52ea2d8984512fbf5944fd5615c064082121d4927febd19` |
-| [stepper-4k.png](../../docs/media/stepper-4k.png) | 826,904 | `ba33ae89f8b939d0e4b8ee3cac94dddef0c5cd8bc1a4123d94cce985abda3d48` |
-| [wafer-sizes-zh-CN.gif](../../docs/media/wafer-sizes-zh-CN.gif) | 668,253 | `7f8a557b1033bfdcf60f24cfd54f0c1f304fb96f2a42d76d97cb28ce2dad777a` |
-| [wafer-sizes.gif](../../docs/media/wafer-sizes.gif) | 686,649 | `9c3d5bae17e4db0f351d452c199dfebe4ddf27de31d9376c3b2e68ab0c5b0175` |
-| [walkthrough-zh-CN.mp4](../../docs/media/walkthrough-zh-CN.mp4) | 6,352,971 | `4db1f485f97aa77312257a82a54fe4890d10155e069f3b320decdf985c19a059` |
-| [walkthrough.en.vtt](../../docs/media/walkthrough.en.vtt) | 3,011 | `60ec76565fe8c67f3e52bbdebefc07fee3b5d3f5113b16983b6349942e1ab98a` |
-| [walkthrough.mp4](../../docs/media/walkthrough.mp4) | 6,271,165 | `710910ba5eb391890da540d7e822ddab78dc7001ab2bbe7155dee3b2cdc9d945` |
-| [walkthrough.zh-CN.vtt](../../docs/media/walkthrough.zh-CN.vtt) | 3,029 | `a42cbde3f691979a91a4a4e262fcfdc20a1092cc89f32133f173f4bb4ba7d942` |
-| [workbench-light.png](../../docs/media/workbench-light.png) | 1,312,107 | `f9dd2ca2154dcf487012516e75b0f1d1f5656510841273e2d810134cfb760df1` |
+Dimensions are in pixels. Times in seconds come from one GIF loop or the MP4 video track. WebVTT rows report cue count and the last cue end time. PNGs are stills. The player HTML, CSS and JavaScript are excluded.
+
+```powershell
+Get-ChildItem .\docs\media -File | Where-Object Extension -in '.gif','.mp4','.png','.vtt' |
+    Select-Object Name, Length, @{Name='SHA256'; Expression={(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}}
+```
+
+| Asset | Bytes | Pixels | Frames / cues | Seconds | SHA-256 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [columns-zh-CN.gif](../../docs/media/columns-zh-CN.gif) | 812,459 | 640×360 | 14 | 8.65 | `0a4dea4a6e6af7f18f2cbbc05d19221209f71976d684f5bb287869dd5a9414f5` |
+| [columns.gif](../../docs/media/columns.gif) | 819,845 | 640×360 | 14 | 8.65 | `6fc316766189192bb10ce1e7b3e70ccaf8c06842f9c34f322c157dea93dcd5a2` |
+| [custom-field.png](../../docs/media/custom-field.png) | 807,092 | 3840×2160 | 1 | — | `0bbcca6c5f4bc055ccdb9e3ae406610c96b0a83fa58c86607bd898e18d02205f` |
+| [demo-4k-zh-CN.mp4](../../docs/media/demo-4k-zh-CN.mp4) | 14,795,962 | 3840×2160 | 3,060 | 51.00 | `b1f7700d1862104d3a93a39bca5744733be9880304790008d1fedda616076028` |
+| [demo-4k.mp4](../../docs/media/demo-4k.mp4) | 14,442,711 | 3840×2160 | 3,060 | 51.00 | `79a2d38edbb31adff67fad7c21161b10dd56f75312b63dbe245a308a3f65b395` |
+| [demo-zh-CN.gif](../../docs/media/demo-zh-CN.gif) | 1,921,477 | 768×432 | 240 | 12.00 | `9942d325fcb420b9da6cf7f1875c2d0ff6d88dc49ef6d984760bbd02b5ab2229` |
+| [demo-zh-CN.mp4](../../docs/media/demo-zh-CN.mp4) | 6,215,812 | 1920×1080 | 3,060 | 51.00 | `68a97af5be6f36cd68c5391932068e318050e4255dddb0f379a5e34358b69e06` |
+| [demo.en.vtt](../../docs/media/demo.en.vtt) | 2,175 | — | 24 | 50.96 | `9406c217cb5af3663c3ce6880e653b7267501ba1f4d95d8e966b679f90ae68d2` |
+| [demo.gif](../../docs/media/demo.gif) | 1,889,329 | 768×432 | 240 | 12.00 | `8d6a9c21cbc20e6764cd1b3260e1aeaee8f708440524089e46f52a40712796f5` |
+| [demo.mp4](../../docs/media/demo.mp4) | 6,252,641 | 1920×1080 | 3,060 | 51.00 | `c8aabb5b8ef873ce36e4849b70f1e0d121ed7789638f22ba319c67eb89e529cd` |
+| [demo.zh-CN.vtt](../../docs/media/demo.zh-CN.vtt) | 2,195 | — | 24 | 50.96 | `3406780cf516db976a724c5cd6f1056b7b770c7b17f1b4fe04829fe8f72663d4` |
+| [hero-4k.png](../../docs/media/hero-4k.png) | 1,298,628 | 3840×2160 | 1 | — | `bafa2e2831c0ea6fb52ea2d8984512fbf5944fd5615c064082121d4927febd19` |
+| [hero-demo-zh-CN.gif](../../docs/media/hero-demo-zh-CN.gif) | 1,990,787 | 768×432 | 245 | 20.41 | `2a6d2e7cf54e03345dabe5907720fb2bb529a2934c6726bb3cc4984d0a48077d` |
+| [hero-demo.gif](../../docs/media/hero-demo.gif) | 2,077,833 | 768×432 | 245 | 20.41 | `e9e9e77f3d1c59458b321537a082e45f55e66f216ac6e57dc440efe2b32d25b2` |
+| [mpw-field-zh-CN.gif](../../docs/media/mpw-field-zh-CN.gif) | 553,975 | 640×360 | 129 | 8.60 | `7e6708435da1c52fab53ea9f78629992fbd84a5db865ef49e15674000628b6d4` |
+| [mpw-field.gif](../../docs/media/mpw-field.gif) | 578,086 | 640×360 | 129 | 8.60 | `9df6437bd87c5259fff607d97d005a9b2190c96a6ed034a6c3a0143469946b06` |
+| [stepper-4k.png](../../docs/media/stepper-4k.png) | 826,904 | 3840×2160 | 1 | — | `ba33ae89f8b939d0e4b8ee3cac94dddef0c5cd8bc1a4123d94cce985abda3d48` |
+| [wafer-sizes-zh-CN.gif](../../docs/media/wafer-sizes-zh-CN.gif) | 668,253 | 640×360 | 7 | 7.80 | `438904dbb25053371b7cc743b90393c72a432ff421d27f2b972da875346b8222` |
+| [wafer-sizes.gif](../../docs/media/wafer-sizes.gif) | 686,649 | 640×360 | 7 | 7.80 | `41a53e13fcd88fd209c25f583bddfb0d65472ed44666fa6c768d9107384283b9` |
+| [walkthrough-zh-CN.mp4](../../docs/media/walkthrough-zh-CN.mp4) | 6,352,971 | 1920×1080 | 2,724 | 113.50 | `4db1f485f97aa77312257a82a54fe4890d10155e069f3b320decdf985c19a059` |
+| [walkthrough.en.vtt](../../docs/media/walkthrough.en.vtt) | 3,011 | — | 28 | 113.50 | `60ec76565fe8c67f3e52bbdebefc07fee3b5d3f5113b16983b6349942e1ab98a` |
+| [walkthrough.mp4](../../docs/media/walkthrough.mp4) | 6,271,165 | 1920×1080 | 2,724 | 113.50 | `710910ba5eb391890da540d7e822ddab78dc7001ab2bbe7155dee3b2cdc9d945` |
+| [walkthrough.zh-CN.vtt](../../docs/media/walkthrough.zh-CN.vtt) | 3,029 | — | 28 | 113.50 | `a42cbde3f691979a91a4a4e262fcfdc20a1092cc89f32133f173f4bb4ba7d942` |
+| [workbench-light.png](../../docs/media/workbench-light.png) | 1,312,107 | 3840×2160 | 1 | — | `f9dd2ca2154dcf487012516e75b0f1d1f5656510841273e2d810134cfb760df1` |

@@ -26,21 +26,30 @@ existing keepouts and per-device overrides are preserved until explicitly reset.
 
 ### Verified 100 mm & 300 mm Example Results
 
-14 millimeter-scale synthetic GDS dies (6 folders: `SiN/`, `SiO2/`, `SOI/`,
-`InP/`, `Lithium-Niobate/`, `Hybrid/`, including two distinct `test-die.gds`
-files) passed placement, export, and independent GDS bbox readback with zero
-unplaced, outside, overlap, gap, or platform violations:
+HELIOS v0.3.2 used the current 14 synthetic GDS dies in `examples/gds/` with the bundled catalog, `fill` placement mode, a full circular wafer (`flat_length_mm = 0`), 3 mm edge exclusion and a 100 µm minimum gap. Each run started from a blank plan with the listed preset, no exposure field and dummy fill disabled.
 
-| Wafer / Preset | `family_center` dies / bbox util | `wide_center` dies / bbox util | Min Measured Gap | Farthest Corner |
-| --- | ---: | ---: | ---: | ---: |
-| `100 mm` `generic` | 396 / 87.1244% | 400 / 88.2832% | `100.002 µm` | `46,947.1 µm` |
-| `100 mm` `sin` | 390 / 85.8506% | 396 / 87.0862% | `100.002 µm` | `46,947.1 µm` |
-| `100 mm` `sio2` | 385 / 84.7092% | 386 / 84.9184% | `100.002 µm` | `46,945.8 µm` |
-| `100 mm` `soi` | 425 / 85.3104% | 429 / 85.5719% | `100.002 µm` | `46,946.8 µm` |
-| `100 mm` `inp` | 416 / 83.2980% | 419 / 83.3807% | `100.002 µm` | `46,945.2 µm` |
-| `100 mm` `ln` | 414 / 83.1940% | 418 / 83.4629% | `150.002 µm` | `46,922.3 µm` |
-| `100 mm` `hybrid` | 396 / 79.3505% | 404 / 80.7244% | `180.002 µm` | `46,904.6 µm` |
-| `300 mm` `generic` | 4,081 / 92.2187% | 4,085 / 92.2975% | `100.002 µm` | `146,949.1 µm` |
+All 16 layouts passed placement, GDS assembly and `inspect_gds()` readback. Each included all 14 sources with zero boundary, overlap, gap or platform violations. Utilization divides total die bounding-box area by usable disk area. Gap is the shortest distance between boxes. The farthest corner is measured from the wafer center to a die box corner.
+
+| Wafer / preset | Strategy | Dies | Bbox utilization | Min measured gap (µm) | Farthest corner (µm) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `100 mm` · `generic` | `family_center` | 388 | 86.8057% | 100.002 | 46,947.035 |
+| `100 mm` · `generic` | `wide_center` | 393 | 87.9861% | 100.002 | 46,946.984 |
+| `100 mm` · `sin` | `family_center` | 379 | 85.1549% | 100.002 | 46,947.000 |
+| `100 mm` · `sin` | `wide_center` | 385 | 86.5839% | 100.002 | 46,946.950 |
+| `100 mm` · `sio2` | `family_center` | 375 | 84.9921% | 100.002 | 46,945.706 |
+| `100 mm` · `sio2` | `wide_center` | 373 | 84.8377% | 100.002 | 46,945.633 |
+| `100 mm` · `soi` | `family_center` | 419 | 85.9320% | 100.002 | 46,946.713 |
+| `100 mm` · `soi` | `wide_center` | 423 | 86.0829% | 100.002 | 46,944.195 |
+| `100 mm` · `inp` | `family_center` | 393 | 83.2525% | 100.002 | 46,945.046 |
+| `100 mm` · `inp` | `wide_center` | 401 | 83.5387% | 100.002 | 46,944.963 |
+| `100 mm` · `ln` | `family_center` | 407 | 83.3888% | 150.002 | 46,924.611 |
+| `100 mm` · `ln` | `wide_center` | 412 | 83.7313% | 150.002 | 46,924.783 |
+| `100 mm` · `hybrid` | `family_center` | 387 | 79.5719% | 180.002 | 46,904.483 |
+| `100 mm` · `hybrid` | `wide_center` | 396 | 80.9095% | 180.002 | 46,901.869 |
+| `300 mm` · `generic` | `family_center` | 3,935 | 92.1179% | 100.002 | 146,949.031 |
+| `300 mm` · `generic` | `wide_center` | 3,941 | 92.1861% | 100.002 | 146,949.014 |
+
+The 100 mm `generic` / `family_center` case also passed preview, four-file export, `python -m wafer_studio verify <manifest.json>` and the [independent audit](../scripts/audit/check_export.py) with `--inputs` pointing to the matching inputs and `--require-all` enabled.
 
 ### Constraint Rules (`wafer_studio/platforms.py` & `geometry.py`)
 

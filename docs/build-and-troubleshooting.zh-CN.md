@@ -11,7 +11,7 @@
 .\start.cmd --demo
 ```
 
-需要空白工作区时运行 `.\start.cmd`。浏览器模式使用本机回环服务，保留终端窗口并使用本次启动打印的网址。启动时如需指定工作区，可用 `.\start.cmd --workspace ".\workspace\trial"`。
+`.\start.cmd` 打开默认主工作区 `workspace/`，首次使用时为空，之后会重新载入已保存的草稿。浏览器模式使用本机回环服务，保留终端窗口并使用本次启动打印的网址。启动时如需指定工作区，可用 `.\start.cmd --workspace ".\workspace\trial"`。
 
 ### 快速自检
 
@@ -66,7 +66,7 @@ $inputsDir = Join-Path $exportDir "inputs"
 | `FILL_INVALID`（空填充） | 扣除净距、保护区与碎块后无有效填充图形 | 减小 `clearance_um`、`width_um` 或 `pitch_um`，或检查禁区 |
 | `LAYER_CONFLICT` | 指定 `fill.layer` 与源图层或辅助圆层冲突 | 改为 `null` 自动挑层或换用未占用 `[L, D]` |
 | `GRID_UNREPRESENTABLE` | 晶圆或混合 DBU 公用网格溢出 32 位 GDS 坐标 | 换用更粗公用 DBU 的输入或减小晶圆直径 |
-| 桌面程序无法启动 | 缺少 WebView2 或解压目录不可写 | 确认运行时已安装，尝试可写的本地工作区，另用 `.\start.cmd --no-browser` 检查源码环境 |
+| 桌面程序无法启动 | 缺少 WebView2 或解压目录不可写 | 确认运行时已安装，尝试可写的本地工作区，另用 `.\start.cmd --workspace ".\workspace\trial" --no-browser` 检查源码环境 |
 
 ## 隐私与适用边界
 

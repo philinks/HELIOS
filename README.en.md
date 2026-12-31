@@ -4,188 +4,253 @@
 
 **[简体中文](README.md) · English** · **v0.3.2 Public Preview** · **MIT License**
 
-> **Local-first GDSII wafer layout, die placement & MPW exposure-field arrangement workbench** — combining multi-mode auto-placement, rigid-group editing, optional dummy fill, complete-edge geometric readback, and deterministic AI Agent collaboration.
+> **Arrange GDS dies on a full wafer or an MPW field in a visual WYSIWYG workbench.** Start with automatic placement, drag dies into position, resize columns and fields, then check conflicts and read back the exported wafer GDS.
 
-HELIOS places existing GDS dies onto a full wafer (round or with primary flat) or a single exposure field. Combine automated multi-mode placement with interactive rigid-group and column editing, optional mask dummy fill, and atomic four-file export backed by independent write-then-readback verification — completely offline, with zero cloud dependency.
+Built with **AI-assisted design**, HELIOS includes a code map and developer Skills to help teams customize placement rules and diagnostics quickly with AI. Once installed, it runs **100% standalone and offline on your machine**. Daily use requires no LLM, login, cloud service or model tokens.
 
-[![HELIOS in use: merge two dies, move the group into a column, and read back the GDS](docs/media/demo.gif)](docs/media/demo.mp4)
+[![HELIOS full GUI workflow demo: wafer placement, rotate & compact, box-select merge, MPW field resize and export readback](docs/media/hero-demo.gif)](docs/media/demo.mp4)
 
-| Column Editing & Rigid-Group Snapping | Wafer Size Switching & Live Re-Layout |
-| :---: | :---: |
-| ![HELIOS column gestures demo](docs/media/columns.gif) | ![HELIOS wafer size switching demo](docs/media/wafer-sizes.gif) |
-
-[Watch the 51-second demo](docs/media/demo.mp4) · [Watch the 113.5-second walkthrough](docs/media/walkthrough.mp4) · [Offline quick start](docs/guide/index.html#en) · [AI Agent guide](docs/agents/README.md) · [Multi-Agent workflow](docs/team.md)
+[Watch the 51-second full-speed demo](docs/media/demo.mp4) · [Watch the 113.5-second walkthrough](docs/media/walkthrough.mp4) · [Offline quick start](docs/guide/index.html#en) · [AI customization & extensions](docs/extensions/README.md) · [AI Agent guide](docs/agents/README.md)
 
 ---
 
-## Why HELIOS?
+## Quick Start on Windows x64
 
-| Pillar | What HELIOS Delivers |
-| --- | --- |
-| **Full Wafer & Single-Field Unified** | 14 diameter presets (`25 mm` – `450 mm`) plus custom diameters, bottom primary flat (`flat_length_mm`), radial edge exclusion, and centered/custom single exposure fields (e.g. `22 × 33 mm` or `26 × 33 mm` MPW). |
-| **Auto-Arrange + Rigid-Group Editing** | Two strategies (`family_center`, `wide_center`) and three modes (`once`, `fill`, `balanced` mix). Box-select dies into persistent **rigid groups** (horizontal merge, group move/rotate/duplicate/column snapping), edit column boxes, and organize dies with 20 collision-free colors and metadata tags that never pollute exported GDS. |
-| **7 Editable Photonics Platform Presets** | Built-in editable teaching presets (`generic`, `sin`, `sio2`, `soi`, `inp`, `ln`, `hybrid`) enforcing dicing streets, allowed rotations, optical/probe access corridors, closed keepouts, and fill protection boxes. Verified at scale: **385–429 dies** on 100 mm wafers (up to **88.3%** bbox utilization) and **4,085 dies** on 300 mm wafers (**92.3%** utilization) with zero violations. |
-| **Dummy Fill + Complete-Edge Clearance** | Optional mask dummy line fill (`horizontal`, `vertical`, `+45° diagonal`, `staggered`) with tiled generation, sliver filtering, and coverage reporting. Every candidate is verified on disk against **complete uncut edges (including holes)** using exact integer geometry — with bounded retry allowances and strict rejection on failure. |
-| **Readback & Atomic 4-File Delivery** | Exports `wafer.gds` (original hierarchy/layers preserved, no implicit mirroring, conflict-free auxiliary outlines, optional title `TEXT`), portable `layout.wafer.json`, `placements.csv`, and `manifest.json` (with source SHA-256 digests and selected-layer same-X `column_spacing` readback). Includes built-in `verify`, independent audit (`scripts/audit/check_export.py`), and cross-machine `restore`. |
-| **Local-First & Security-Hardened** | Native desktop wrapper + bundled local geometry engine + zero-CDN static web UI. Strictly bound to `127.0.0.1` loopback with same-origin checks, in-memory `X-Wafer-Token`, workspace process locks, and SHA-256 source-file binding. Private GDS files never leave your machine. |
-| **AI Agent & Multi-Agent Ready** | Ships with [`AGENTS.md`](AGENTS.md), standardized [`SKILL.md`](skills/wafer-studio/SKILL.md) workflows, a deterministic JSON job CLI (`wafer_studio.agent`), structured exit/error codes, and a multi-agent parallel strategy comparison framework — no vendor lock-in and no LLM coordinate guessing. |
+### Installer or Portable Desktop App
 
----
+The desktop app includes Python and requires Microsoft Edge WebView2 Runtime. Both `setup.exe` and `HELIOS.exe` are unsigned. Check the download source and SHA-256 before launching.
 
-## Working with AI Agents
-
-HELIOS works completely standalone without AI, and is also architected from the ground up to collaborate safely with external AI coding agents (such as **Codex**, **Claude Code**, **Cursor**, **Antigravity**, or any CLI/Skill-capable agent).
-
-### Core Design: AI Orchestrates, Deterministic Engine Computes & Verifies
-
-- **Zero model lock-in, zero cloud upload:** HELIOS embeds no LLM and no remote MCP service. Your private GDS files, workspaces, and session tokens stay strictly on `127.0.0.1`.
-- **No LLM coordinate guessing:** The agent never fabricates coordinates or edits raw GDS bytes. It dispatches structured UTF-8 JSON jobs (`api_version: 1`) through `python -m wafer_studio.agent`, while the local deterministic geometry engine handles placement, constraint checks, fill generation, export, and readback.
-- **Closed-loop error recovery & anti-drift gates:** Every step enforces `base_sha256` and `preview_sha256` revision hashes and returns deterministic exit codes (`0` OK, `2` bad args, `3` geometry violation, `4` stale plan/source changed, `5` transport/readback error) with stable machine-readable codes (`KEEPOUT`, `ROTATION_FORBIDDEN`, `STREET_CLEARANCE`, `ACCESS_BLOCKED`, `FILL_CLEARANCE`, `STALE_PREVIEW`, `SOURCE_CHANGED`).
-
-```mermaid
-flowchart LR
-    Agent["External AI Agent (AGENTS.md + SKILL.md)"]
-    CLI["wafer_studio.agent (127.0.0.1 JSON CLI)"]
-    Engine["HELIOS Local Engine (describe / arrange / check / preview / export)"]
-    Bundle["Atomic 4-File Bundle (GDS + JSON + CSV + Manifest)"]
-    Verify["wafer_studio verify + Independent Readback"]
-
-    Agent -->|"UTF-8 JSON job"| CLI
-    CLI -->|"X-Wafer-Token (loopback)"| Engine
-    Engine -->|"stats, issues, error codes, preview_sha256"| Agent
-    Engine -->|"verified digest match"| Bundle
-    Bundle --> Verify
-    Verify -->|"PASS / structured report"| Agent
-```
-
-### Built-In Agent Entry Points & Skills
-
-| Entry | Purpose |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Top-level repository guide for AI agents (scope, links, single-writer & privacy rules). |
-| [`skills/wafer-studio/SKILL.md`](skills/wafer-studio/SKILL.md) | End-to-end operational Skill: start loopback service → `describe` → `arrange` → `check` → `preview` → `export` → `verify`. |
-| [`skills/wafer-studio-dev/SKILL.md`](skills/wafer-studio-dev/SKILL.md) | Developer Skill: safely author, statically register, test, and roll back read-only diagnostic extension modules. |
-| [`docs/agents/README.md`](docs/agents/README.md) | Complete PowerShell commands, JSON job schema, exit-code troubleshooting tree, and ready-to-paste prompts. |
-| [`docs/team.md`](docs/team.md) | Multi-agent & team orchestration blueprint with role prompts, task briefs, and handoff templates. |
-
-### Quick Start: Single-Agent Automation
-
-1. Open this repository in your preferred AI coding agent (or run `codex` in the repo root) and ensure `.\install.cmd` has initialized `.venv`.
-2. Paste this ready-to-use prompt (starts with the bundled synthetic examples; keep private GDS local):
-
-> Read `skills/wafer-studio/SKILL.md` and `docs/agents/README.md`. Work in an isolated local workspace using the local job CLI (`wafer_studio.agent`). Run `describe` to confirm source identities, then arrange the existing GDS on a 100 mm wafer with 3 mm edge exclusion, 100 µm gap, the `soi` teaching preset, `wide_center` strategy, and `balanced` mix mode while preserving the saved draft. Report per-source counts tied to relative path and SHA-256, any unplaced items, and safe/used/remaining area. Check, preview, and export with the exact returned plan and `preview_sha256`, download all four artifacts, and run `verify`. Report the failing step, field, and error code if blocked.
-
-### Multi-Agent Parallel Exploration Workflow
-
-For larger layout trade-offs, HELIOS defines a clean **isolated-workspace multi-agent pattern** ([`docs/team.md`](docs/team.md)):
-
-1. **Coordinator** freezes input GDS relative paths, SHA-256 hashes, wafer/platform constraints, and acceptance criteria.
-2. **Strategy Agent A & Strategy Agent B** run in parallel on **separate isolated workspaces** (`ws-family/` running `family_center` vs. `ws-wide/` running `wide_center`) — zero write contention.
-3. **Reviewer Agent** compares both candidates read-only on identical metrics (blocking issues, placed/unplaced counts, used/remaining area, bbox utilization, optional fill coverage).
-4. **Single Release Writer** applies the winning candidate in `ws-release/`, re-previews to bind a fresh `preview_sha256`, and exports the four-file bundle.
-5. **Independent Verification & Human Sign-off** runs `wafer_studio verify` plus independent external EDA / geometry audit checks before final approval.
-
----
-
-## Visual Showcase
-
-[![Full-wafer layout in the dark workbench](docs/media/hero-4k.png)](docs/media/hero-4k.png)
-
-| More Videos & High-Resolution Views | Preview |
-| --- | --- |
-| **51s Demo & 113.5s Walkthrough** (bilingual subtitles, 1080p/4K) | [51s Demo MP4](docs/media/demo.mp4) · [113.5s Walkthrough MP4](docs/media/walkthrough.mp4) · [Local Chapter Player](docs/media/index.html#en) |
-| **Exposure Field, Custom Field & Light Theme** | [26×33 mm Exposure field](docs/media/stepper-4k.png) · [Custom field](docs/media/custom-field.png) · [Light workbench](docs/media/workbench-light.png) |
-
-> **Note:** On GitHub, clicking `.html` files shows source code. Download and extract the release or repository to open the [offline interactive guide](docs/guide/index.html#en) and [chapter video player](docs/media/index.html#en) directly in your browser.
-
----
-
-## Verified Benchmark & Platform Presets
-
-Measured on the 14 synthetic millimeter-scale teaching dies across 6 folders (`SiN/`, `SiO2/`, `SOI/`, `InP/`, `Lithium-Niobate/`, `Hybrid/`) with zero unplaced, outside, overlap, gap, or platform violations:
-
-| Wafer / Teaching Preset | `family_center` Dies / BBox Util | `wide_center` Dies / BBox Util | Min Measured Gap |
-| --- | ---: | ---: | ---: |
-| `100 mm` · `generic` | 396 / 87.12% | 400 / 88.28% | `100.002 µm` |
-| `100 mm` · `sin` (SiN passive optics) | 390 / 85.85% | 396 / 87.09% | `100.002 µm` |
-| `100 mm` · `sio2` (SiO₂ edge-coupled) | 385 / 84.71% | 386 / 84.92% | `100.002 µm` |
-| `100 mm` · `soi` (SOI opto-electrical) | 425 / 85.31% | 429 / 85.57% | `100.002 µm` |
-| `100 mm` · `inp` (InP active facet) | 416 / 83.30% | 419 / 83.38% | `100.002 µm` |
-| `100 mm` · `ln` (LiNbO₃ modulator) | 414 / 83.19% | 418 / 83.46% | `150.002 µm` |
-| `100 mm` · `hybrid` (Photonic-electrical) | 396 / 79.35% | 404 / 80.72% | `180.002 µm` |
-| `300 mm` · `generic` | 4,081 / 92.22% | 4,085 / 92.30% | `100.002 µm` |
-
-*See [Platforms, Fill Patterns, Area & Style Metadata](docs/platforms-and-fill.md) for constraint formulas, dummy-fill coverage math, and complete-edge clearance verification rules.*
-
----
-
-## Engineering Extras & Export Contract
-
-- **Four-file atomic export bundle:**
-  - `wafer.gds` — Assembled wafer GDS preserving source layers/hierarchy and orientation, plus conflict-free auxiliary physical/usable outlines and optional centered GDS title `TEXT`.
-  - `layout.wafer.json` — Portable `schema_version: 1` snapshot (no machine-local absolute paths), restorable on another workstation via `python -m wafer_studio restore`.
-  - `placements.csv` — Snapped grid centers, rotations, relative source paths, SHA-256 hashes, and column IDs.
-  - `manifest.json` — Full audit record: parameters, source digests, transforms, area `stats`, fill `coverage`, artifact hashes, and written-GDS `readback.column_spacing` (adjacent-column pitch, bbox gap, and same-X selected-layer clearance).
-- **Explicit horizontal port extension (`wafer_studio.extend`):** Before layout, symmetrically extend straight horizontal device ports to match a target column width with grid-exact readback verification and non-destructive output ([Port extension guide](docs/port-extension.md)).
-- **Statically audited read-only diagnostics (`wafer_studio.extensions`):** Built-in `snapshot_geometry` and `column_balance` diagnostics displayed directly in the workbench, extensible through a static trusted function table and CLI (`list`, `doctor`, `register`, `enable`, `disable`, `remove`, `run`) ([Diagnostics development guide](docs/extensions/README.md)).
-
----
-
-## Get Started on Windows x64
-
-### Option 1 · Windows Installer or Portable Desktop App (No Python Setup)
-
-- **Install:** Go to **Releases → `v0.3.2`** and download `HELIOS-0.3.2-Windows-x64.zip`. Verify its SHA-256 against `RELEASE-SHA256.txt`, extract, and run `setup.exe`. Launch **HELIOS** or **HELIOS Offline Guide** from the Windows Start menu.
-- **Portable run:** Extract the repository or `HELIOS-0.3.2-source.zip` into a writable folder, verify `HELIOS.exe` against `FILES.sha256`, and double-click `HELIOS.exe`.
-- **Requirements & notes:** Windows x64 and **Microsoft Edge WebView2 Runtime** (the desktop runtime is self-contained; no separate Python install required). Both `setup.exe` and `HELIOS.exe` are unsigned. By default, workspaces live in a `workspace` folder next to `HELIOS.exe`. Close HELIOS before backing up `workspace` or upgrading from v0.3.1.
-
-### Option 2 · Run from Source (CLI, Agent Automation & Development)
-
-Requires Windows x64 and 64-bit CPython 3.12, 3.13, or 3.14. Open PowerShell in the repository root:
+- **Windows installer** — Download `HELIOS-0.3.2-Windows-x64.zip` from the [v0.3.2 Release](https://github.com/philinks/HELIOS/releases/tag/v0.3.2). Check the ZIP against the attached `RELEASE-SHA256.txt`, extract it and run `setup.exe`. Open **HELIOS** or **HELIOS Offline Guide** from the Start menu.
+- **Release source package** — Check `HELIOS-0.3.2-source.zip` against `RELEASE-SHA256.txt`. Extract it to a writable folder and check the contents against `FILES.sha256`, a separate asset on that Release. Double-click `HELIOS.exe` in the extracted root.
+- **Repository download** — GitHub’s auto-generated source archives and current `main` do not include `FILES.sha256`. The README, docs and media on `main` may change after release. Run the following in the extracted root and compare the executable digest before launching.
 
 ```powershell
-.\install.cmd                   # Creates isolated .venv with hash-pinned dependencies
-.\showcase.cmd 100 --flat 32.5  # 100 mm primary-flat wafer with 413 placed dies
+Get-FileHash -Algorithm SHA256 .\HELIOS.exe
 ```
 
-Other handy commands:
-- `.\showcase.cmd --mpw` — Open the 200 mm SiPh MPW (`26 × 33 mm` exposure field) showcase.
-- `.\start.cmd --demo` — Launch the workbench with the 14-source multi-platform catalog.
-- `.\start.cmd` — Open an empty workspace for your own GDS files.
-- `.\check.cmd` — Run an isolated end-to-end check, export, and independent readback smoke test.
+The v0.3.2 SHA-256 for the root `HELIOS.exe` is `e4576e65a894edb5902ec2ed894d5efdddf9f1b190b5889e19e43aa85883a543`.
+
+By default, the desktop app creates `workspace/` beside the executable. Close HELIOS and copy the entire workspace before upgrading.
+
+### Run from Source
+
+Use 64-bit CPython 3.12, 3.13 or 3.14. Open PowerShell at the repository root.
+
+```powershell
+.\install.cmd                   # Create .venv and install pinned dependencies
+.\showcase.cmd 100 --flat 32.5  # Open a 100 mm showcase with a primary flat
+```
+
+| Command | What it opens or checks |
+| --- | --- |
+| `.\showcase.cmd --mpw` | A 26 × 33 mm silicon photonics field on a 200 mm wafer |
+| `.\start.cmd --demo` | A separate `demo workspace/` with 14 teaching sources |
+| `.\start.cmd` | The default main workspace, `workspace/`. It starts empty on first use and reopens the saved draft thereafter. |
+| `.\check.cmd` | Example checks, export, built-in verification and independent audit in a temporary directory |
+
+For the `python -m` commands below, activate the environment with `.\.venv\Scripts\Activate.ps1` or substitute `.\.venv\Scripts\python.exe` for `python`.
 
 ---
 
 ## Make Your First Layout in 3 Steps
 
-1. **Choose a workspace:** Open `HELIOS.exe` (defaults to **SiPh · MPW**, a `26 × 33 mm` field on a 200 mm wafer). Use **Presets ▾** to try the 100 mm **Primary flat** preset, or switch to **Main workspace** and click **+ Import GDS** for your own dies.
-2. **Place & refine:** Configure wafer diameter, edge exclusion, and die gap. Click **Auto Arrange** or pick catalog cards and click **+ Place Sel**. Press `B` to box-select two dies, click **Merge Horizontal**, and drag the rigid group into a column.
-3. **Check, preview & export:** Click **Check**, select measurement layers under **Column Spacing**, and click **Preview** to inspect readback clearances and unplaced items before clicking **Export**. Keep `wafer.gds`, `layout.wafer.json`, `placements.csv`, and `manifest.json` together.
+1. **Choose a workspace** — Open `HELIOS.exe` (defaults to **SiPh · MPW**, a `26 × 33 mm` field on a 200 mm wafer). Use **Presets ▾** to try the 100 mm **Primary flat** preset, or switch to **Main workspace** and click **+ Import GDS** for your own dies.
+2. **Place & refine** — Configure wafer diameter, edge exclusion, and die gap. Click **Auto Arrange** or pick catalog cards and click **+ Place Sel**. Press `B` to box-select two dies, click **Merge Horizontal**, and drag the rigid group into a column.
+3. **Check, preview & export** — Click **Check**, select measurement layers under **Column Spacing**, and click **Preview** to inspect readback clearances and unplaced items before clicking **Export**. Keep `wafer.gds`, `layout.wafer.json`, `placements.csv`, and `manifest.json` together.
 
-**Shortcuts:** `F1` / `?` Help · `Ctrl+F` / `/` Search catalog · `F` Focus selection · `0` Fit view · `B` Box select · `R` / `Shift+R` Rotate 90° · `Ctrl+D` Duplicate · `Ctrl+Z` Undo · `Ctrl+S` Save (wait for the title-bar asterisk to clear before closing).
+**Shortcuts** — `F1` / `?` Help · `Ctrl+F` / `/` Search catalog · `F` Focus selection · `0` Fit view · `B` Box select · `R` / `Shift+R` Rotate 90° counterclockwise / clockwise · `Ctrl+D` Duplicate · `Ctrl+Z` Undo · `Ctrl+S` Save (wait for the title-bar asterisk to clear before closing).
+
+---
+
+## Visual GUI Workbench for Wafer Layout
+
+| Layout task | How to do it on the canvas |
+| --- | --- |
+| **Find every instance of a die** | Browse the folder tree, search with `Ctrl+F` and click a legend entry to highlight matching sources. Press `F` to focus, zoom with the wheel and press `0` to fit the layout. |
+| **Align dies and adjust columns** | Use **Fit Min Width**, **Compact Col**, **Align X Stack** and **↺ 90°**. Moving a group into a column can widen it and shift neighboring columns. Move or split a rigid group before fitting or compacting its column. |
+| **Switch between wafer and field** | Set the diameter, primary flat and edge exclusion or choose a centered exposure field. Drag its handles and watch usable area, used area, remaining area and utilization update. |
+| **Locate conflicts** | The canvas highlights violations in real time. Run **Check** for boundary, overlap, gap, street, keepout and optical or probe access conflicts. Use **Preview** to inspect selected-layer clearances. |
+
+---
+
+## Why HELIOS?
+
+| Capability | What you can do |
+| --- | --- |
+| **Visual WYSIWYG editing** | Arrange, check and export in the desktop app or browser with keyboard shortcuts, light and dark themes, and English and Simplified Chinese controls. |
+| **AI-assisted customization and offline use** | Use the code map, developer Skill and tests to extend features with AI. Run daily layouts with the local engine independent of any model service. |
+| **Full wafers and single fields** | Choose from 14 diameters spanning 25–450 mm or set a custom diameter, bottom flat and centered field size such as 22 × 33 mm or 26 × 33 mm. |
+| **Automatic placement and manual refinement** | Both `family_center` and `wide_center` support `once` (try one per source), `fill` (prioritize source coverage, then fill available space) and `balanced` (balance repeats). Plans retain rigid groups. Colors and tags stay out of the GDS. |
+| **7 editable teaching presets** | Adjust dicing streets, allowed rotations and optical or probe access corridors. The 100 mm runs placed **373–423 dies** with up to **87.99%** bbox utilization. On 300 mm `generic`, `family_center` placed **3,935 dies (92.12%)** and `wide_center` placed **3,941 dies (92.19%)**. |
+| **Optional mask dummy fill** | Choose horizontal, vertical, +45° diagonal or staggered lines. After writing the GDS, the engine checks clearance between dummy fill and selected original geometry using exact integer tests on **complete edges, including hole boundaries**. Export stops if bounded retries fail. |
+| **GDS readback and delivery** | Check source fingerprints, instance positions and rotations, and record same-X clearance on selected layers. The four files are published together after verification and can be checked offline. |
+
+---
+
+## Visual Showcase
+
+| Widen, Fit Min Width, Compact Col & Undo | MPW Field Handle Resize, Auto-Arrange & Preview |
+| :---: | :---: |
+| ![Widen a column, fit its minimum width, compact and undo](docs/media/columns.gif) | ![MPW Field Handle Resize, Auto-Arrange & Preview](docs/media/mpw-field.gif) |
+
+[![Full-wafer layout in the dark workbench](docs/media/hero-4k.png)](docs/media/hero-4k.png)
+
+| Videos and high-resolution views | Open |
+| --- | --- |
+| **51s demo (1080p / 4K) & 113.5s walkthrough (1080p)** | [1080p demo](docs/media/demo.mp4) · [4K demo](docs/media/demo-4k.mp4) · [Walkthrough](docs/media/walkthrough.mp4) · [Chapters and bilingual captions](docs/media/index.html#en) |
+| **Exposure fields and light theme** | [26 × 33 mm field](docs/media/stepper-4k.png) · [Custom field](docs/media/custom-field.png) · [Light workbench](docs/media/workbench-light.png) |
+
+> GitHub may show HTML source. Extract the download and open the [offline guide](docs/guide/index.html#en) or [chapter player](docs/media/index.html#en) in a local browser.
+
+---
+
+## Verified v0.3.2 Benchmark & Platform Presets
+
+HELIOS v0.3.2 used the current 14 synthetic GDS dies in `examples/gds/` with the bundled catalog, `fill` placement mode, a full circular wafer (`flat_length_mm = 0`), 3 mm edge exclusion and a 100 µm minimum gap. Each run started from a blank plan with the listed preset, no exposure field and dummy fill disabled.
+
+All 16 layouts passed placement, GDS assembly and `inspect_gds()` readback. Each included all 14 sources with zero boundary, overlap, gap or platform violations. Utilization divides total die bounding-box area by usable disk area. Gap is the shortest distance between boxes. The farthest corner is measured from the wafer center to a die box corner.
+
+| Wafer / preset | Strategy | Dies | Bbox utilization | Min measured gap (µm) | Farthest corner (µm) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `100 mm` · `generic` | `family_center` | 388 | 86.81% | 100.002 | 46,947.035 |
+| `100 mm` · `generic` | `wide_center` | 393 | 87.99% | 100.002 | 46,946.984 |
+| `100 mm` · `sin` | `family_center` | 379 | 85.15% | 100.002 | 46,947.000 |
+| `100 mm` · `sin` | `wide_center` | 385 | 86.58% | 100.002 | 46,946.950 |
+| `100 mm` · `sio2` | `family_center` | 375 | 84.99% | 100.002 | 46,945.706 |
+| `100 mm` · `sio2` | `wide_center` | 373 | 84.84% | 100.002 | 46,945.633 |
+| `100 mm` · `soi` | `family_center` | 419 | 85.93% | 100.002 | 46,946.713 |
+| `100 mm` · `soi` | `wide_center` | 423 | 86.08% | 100.002 | 46,944.195 |
+| `100 mm` · `inp` | `family_center` | 393 | 83.25% | 100.002 | 46,945.046 |
+| `100 mm` · `inp` | `wide_center` | 401 | 83.54% | 100.002 | 46,944.963 |
+| `100 mm` · `ln` | `family_center` | 407 | 83.39% | 150.002 | 46,924.611 |
+| `100 mm` · `ln` | `wide_center` | 412 | 83.73% | 150.002 | 46,924.783 |
+| `100 mm` · `hybrid` | `family_center` | 387 | 79.57% | 180.002 | 46,904.483 |
+| `100 mm` · `hybrid` | `wide_center` | 396 | 80.91% | 180.002 | 46,901.869 |
+| `300 mm` · `generic` | `family_center` | 3,935 | 92.12% | 100.002 | 146,949.031 |
+| `300 mm` · `generic` | `wide_center` | 3,941 | 92.19% | 100.002 | 146,949.014 |
+
+See [Platforms, fill and area](docs/platforms-and-fill.md) for preset values, utilization to four decimal places, area formulas and dummy-fill clearance rules.
+
+---
+
+## AI-Assisted Customization & Standalone Offline Use
+
+### Customize Placement Rules and Diagnostics
+
+Give your AI coding tool a specific requirement and a public example. Use the [architecture and code map](docs/architecture.md) to find the relevant module. Edit platform presets directly to change streets or permitted rotations. To display the distribution of dies across columns, start with `column_balance` and follow the [diagnostics guide](docs/extensions/README.md) to register and test a panel. New placement strategies require engine changes and separate validation.
+
+**Register only trusted code.** Statically registered Python diagnostics receive a read-only snapshot but run with the local Python process’s privileges, without an OS sandbox.
+
+### Daily Use and Privacy
+
+HELIOS listens only on `127.0.0.1`. Local clients use `X-Wafer-Token`. Import, placement, checks, fill, export and readback all work offline. HELIOS itself does not initiate GDS uploads to external services. If you choose an external AI tool, manage its file permissions and privacy settings separately. Keep private layouts, workspace data and tokens out of shared prompts.
+
+### Optional External AI Agent Workflow
+
+Start the service using the [local job guide](docs/agents/README.md). An external agent can submit UTF-8 JSON jobs (`api_version: 1`) through `python -m wafer_studio.agent --url "<url>" --request "<job.json>"`. The local engine computes the layout.
+
+```mermaid
+flowchart TB
+    A["External agent"] -->|JSON| B["Job CLI"]
+    B -->|127.0.0.1| C["Arrange → Check → Preview"]
+    C -->|Issues and stats| A
+    C -->|Same plan and digests| D["Export and download four files"]
+    D --> E["python -m wafer_studio verify bundle/manifest.json"]
+```
+
+| Job | Plan and digest requirements |
+| --- | --- |
+| `describe` | Requires neither a plan nor a digest. Returns the catalog, profiles and draft. |
+| `arrange` | Requires `mode`. Supply `plan` and `base_sha256` together or omit both to start from the saved draft. |
+| `check`, `preview` | Require both `plan` and `base_sha256`. |
+| `export` | Requires `plan` and `base_sha256` plus the `preview_sha256` produced by the same service for that exact plan. |
+
+**Exit code `0` can still include non-blocking `UNPLACED` warnings.** Inspect `result.issues` and check per-source counts by relative path and SHA-256. Exit codes `2`, `3`, `4` and `5` indicate invalid arguments, blocking validation issues, draft/preview/source conflicts and service/transport/readback errors respectively. Reload, check and preview again after a revision conflict.
+
+### Agent Entry Points and Skills
+
+| File | Purpose |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | Scope, single-writer guidance and local data handling |
+| [Layout Skill](skills/wafer-studio/SKILL.md) | Confirm sources, arrange, preview, export and verify |
+| [Developer Skill](skills/wafer-studio-dev/SKILL.md) | Register, test and roll back diagnostic modules |
+| [Agent guide](docs/agents/README.md) | PowerShell commands, job fields and troubleshooting |
+| [Team guide](docs/team.md) | Roles, reviews and handoff templates |
+
+<details>
+<summary>Single-agent prompt for the public examples</summary>
+
+After running `.\install.cmd` in the repository root, give your coding assistant this prompt.
+
+> Read `skills/wafer-studio/SKILL.md` and `docs/agents/README.md`. Start a local service in a new workspace with `--demo`. Run `describe` and confirm 14 sources. Preserve the saved draft. Arrange a full 100 mm circle with 3 mm edge exclusion, 100 µm gap, `soi` profile, `wide_center` strategy and `balanced` mode. Report per-source counts by relative path and SHA-256, unplaced items and usable, used and remaining area. Inspect `result.issues` and resolve blockers. Check and preview, then export with the returned `plan`, `base_sha256` and `preview_sha256`. Download all four files from that batch to `bundle/` and run `python -m wafer_studio verify bundle/manifest.json`. Report the step, field and error code on failure. Keep private files and credentials local.
+
+</details>
+
+<details>
+<summary>Multi-agent blueprint for comparing two strategies</summary>
+
+1. The coordinator fixes the source paths, SHA-256 digests, wafer parameters, constraints and acceptance criteria.
+2. Two operators run `family_center` in `ws-family/` and `wide_center` in `ws-wide/`. Keep one writer per workspace.
+3. A read-only reviewer compares violations, placed and unplaced counts by source, areas, utilization and optional fill coverage.
+4. The release writer checks and previews the selected plan in `ws-release/` and exports with the new digest.
+5. The reviewer runs `python -m wafer_studio verify bundle/manifest.json` on that delivery and combines independent geometry checks with human review before approval.
+
+</details>
+
+---
+
+## Export Contract & Engineering Tools
+
+### Delivery and Offline Verification
+
+Keep the four files from a single export in one directory. Run `python -m wafer_studio verify <manifest.json>` with the actual manifest path, for example `python -m wafer_studio verify ".\bundle\manifest.json"`. Built-in verification works without the original workspace. The [independent auditor](scripts/audit/check_export.py) also needs the matching inputs.
+
+| File | Contents |
+| --- | --- |
+| `wafer.gds` | Assembled wafer with source hierarchy and layers, instance rotations and translations, physical and usable outlines, and optional title `TEXT`. |
+| `layout.wafer.json` | A `schema_version: 1` plan snapshot referencing sources by relative path and hash. |
+| `placements.csv` | Grid-aligned centers, rotation steps, source paths and hashes, and column IDs. |
+| `manifest.json` | Parameters, source digests, instance transform parameters, `stats`, `coverage`, file hashes and `readback.column_spacing`. |
+
+`column_spacing` reports the vertical center pitch between adjacent dies **within the same column**, the bounding-box gap and the selected-layer vertical clearance at shared X positions. If `same_x_clearance_um` is `null`, check `reason`. No layers selected, empty geometry or no shared X interval can leave the measurement undefined. A missing value does not mean zero clearance.
+
+### Continue Editing or Restore on Another Machine
+
+Back up **`layout.wafer.json` and the matching original `inputs/` directory**, or close the app and back up the entire workspace. The snapshot does not embed the source GDS. Place `inputs/` under the new workspace `<target_dir>` with paths and contents intact. Replace the quoted placeholders and run the following command.
+
+```powershell
+python -m wafer_studio restore "<path>/layout.wafer.json" --workspace "<target_dir>"
+```
+
+Confirm the source identities, check and preview again. The snapshot reflects the layout at export time.
+
+### Engineering Tools
+
+- [Horizontal port extension](docs/port-extension.md) extends explicitly declared ports to a target column width and reads back a separate GDS output.
+- [Diagnostics](docs/extensions/README.md) include `snapshot_geometry` and `column_balance` panels and a CLI for managing statically registered modules.
 
 ---
 
 ## What’s New in v0.3.2
 
-- **Smarter copying & alignment:** Copies automatically search for clear space away from existing dies, keepouts, and partial column frames, and ask before staging outside the usable area. Repeated alignment preserves mixed-height stack positions.
-- **Smoother large layouts:** Reduced per-frame redraws, color lookups, and cursor recalculations when panning and zooming dense wafers; unchanged edits preserve the active preview and undo stack.
-- **Hardened export & installer:** Bounded retry on transient Windows file locks during export commit (with full re-verification before retry and rollback protection on failure) and smoother in-place upgrades from v0.3.1.
+- **Copy and align** — Copies look for space clear of dies, keepouts and partial column frames. The app asks before staging outside the usable area. Repeated alignment preserves mixed-height stack positions.
+- **Canvas and preview** — Pan and zoom require fewer redraws. Accepting unchanged values preserves the preview and undo history.
+- **Export and installation** — If Windows briefly locks the export directory, HELIOS rechecks files, inputs, draft and preview before retrying the rename a limited number of times. The installer supports in-place upgrades from the original v0.3.1.
 
-See the full [Changelog](CHANGELOG.md).
+See the full [changelog](CHANGELOG.md).
 
 ---
 
 ## Documentation Map
 
-- **Architecture & Reference:** [Architecture & code map](docs/architecture.md) · [Platforms, fill & area](docs/platforms-and-fill.md) · [API, CLI & recovery](docs/api-and-cli.md)
-- **AI Agents & Extensions:** [Agent hub (`AGENTS.md`)](AGENTS.md) · [Operate with an external agent](docs/agents/README.md) · [Multi-agent & team workflow](docs/team.md) · [Diagnostic modules](docs/extensions/README.md) · [Port extension CLI](docs/port-extension.md)
-- **Examples & Build:** [14-source example catalog](examples/README.md) · [MPW showcase](examples/mpw/README.md) · [6 extra showcase dies](examples/showcase/README.md) · [Build & troubleshooting](docs/build-and-troubleshooting.md) · [Rebuild Windows installer](installer/README.md) · [Contributing](CONTRIBUTING.md)
+- **Architecture & Reference** — [Architecture & code map](docs/architecture.md) · [Platforms, fill & area](docs/platforms-and-fill.md) · [API, CLI & recovery](docs/api-and-cli.md)
+- **AI Agents & Extensions** — [Agent hub (`AGENTS.md`)](AGENTS.md) · [Operate with an external agent](docs/agents/README.md) · [Multi-agent & team workflow](docs/team.md) · [Diagnostic modules](docs/extensions/README.md) · [Port extension CLI](docs/port-extension.md)
+- **Examples & Build** — [14-source example catalog](examples/README.md) · [MPW showcase](examples/mpw/README.md) · [6 extra showcase dies](examples/showcase/README.md) · [Build & troubleshooting](docs/build-and-troubleshooting.md) · [Rebuild Windows installer](installer/README.md) · [Contributing](CONTRIBUTING.md)
 
 ---
 
 ## Scope, Safety & License
 
-HELIOS focuses strictly on **GDS die placement, geometric constraint checking, optional dummy fill, and wafer-level GDS export/readback**. The 32 included GDS examples and 7 platform presets are synthetic teaching fixtures; optical performance, process qualification, CMP modeling, and foundry DRC sign-off require dedicated foundry PDKs and independent sign-off tools. Always keep confidential GDS layouts, workspaces, and credentials local.
+HELIOS focuses strictly on **GDS die placement, geometric constraint checking, optional dummy fill, and wafer-level GDS export/readback**. The 32 included GDS examples and 7 platform presets are synthetic teaching fixtures. Optical performance, process qualification, CMP modeling, and foundry DRC sign-off require dedicated foundry PDKs and independent sign-off tools. Always keep confidential GDS layouts, workspaces, and credentials local.
 
-Original project materials are licensed under the [MIT License](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for bundled components (including KLayout under GPL-3.0-or-later, Python, PyInstaller, and Rust crates).
+Original project materials use the [MIT License](LICENSE). The [v0.3.2 GitHub Release](https://github.com/philinks/HELIOS/releases/tag/v0.3.2) provides the corresponding third-party source archive `third-party-sources.zip` alongside `HELIOS.exe` and `setup.exe`. It contains KLayout 0.30.8 (GPL-3.0-or-later) and source archives for the 214 external Cargo crates compiled into the distribution. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for component licenses.

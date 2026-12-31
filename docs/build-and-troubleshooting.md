@@ -11,7 +11,7 @@ On Windows x64, install 64-bit CPython 3.12, 3.13 or 3.14. Run these commands in
 .\start.cmd --demo
 ```
 
-For a blank workspace run `.\start.cmd`. Keep the terminal open and use the local URL printed by the current session. To select a workspace, use `.\start.cmd --workspace ".\workspace\trial"`.
+`.\start.cmd` opens the default main workspace (`workspace/`). It starts empty on first use and reopens the saved draft on subsequent runs. Keep the terminal open and use the local URL printed by the current session. To select a workspace, use `.\start.cmd --workspace ".\workspace\trial"`.
 
 ### Check your installation
 
@@ -66,7 +66,7 @@ The [lockfile](../desktop/Cargo.lock) has 364 records including the local deskto
 | `FILL_INVALID` (empty fill shapes) | Clearance, protected zones, and sliver filter eliminated all candidate polygons | Reduce `clearance_um`, `width_um`, or `pitch_um`, or review keepouts |
 | `LAYER_CONFLICT` | Requested `fill.layer` collides with a source or auxiliary layer | Set `fill.layer` to `null` (auto-select) or pick an unused `[L, D]` pair |
 | `GRID_UNREPRESENTABLE` | Wafer or mixed-DBU common grid overflows signed 32-bit GDS coords | Use inputs with a coarser common DBU or a smaller wafer diameter |
-| Desktop fails to start | WebView2 is missing or the extraction directory is unwritable | Check the runtime and local workspace permissions. Try `.\start.cmd --no-browser` to test the source environment separately. |
+| Desktop fails to start | WebView2 is missing or the extraction directory is unwritable | Check the runtime and local workspace permissions. Try `.\start.cmd --workspace ".\workspace\trial" --no-browser` to test the source environment separately. |
 
 ## Privacy & Scope Boundaries
 
