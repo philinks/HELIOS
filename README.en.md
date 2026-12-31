@@ -2,7 +2,7 @@
 
 **[简体中文](README.md) · English** · **v0.3.2 Public Preview** · **MIT License**
 
-> **Local-first wafer & exposure-field GDS layout workbench — built on KLayout with complete-edge geometric readback and deterministic AI Agent collaboration.**
+> **Local-first wafer & exposure-field GDS layout workbench — combining multi-mode auto-placement, complete-edge geometric readback, and deterministic AI Agent collaboration.**
 
 HELIOS places existing GDS dies onto a full wafer (round or with primary flat) or a single exposure field. Combine automated multi-mode placement with interactive rigid-group and column editing, optional mask dummy fill, and atomic four-file export backed by independent write-then-readback verification — completely offline, with zero cloud dependency.
 
@@ -21,7 +21,7 @@ HELIOS places existing GDS dies onto a full wafer (round or with primary flat) o
 | **7 Editable Photonics Platform Presets** | Built-in editable teaching presets (`generic`, `sin`, `sio2`, `soi`, `inp`, `ln`, `hybrid`) enforcing dicing streets, allowed rotations, optical/probe access corridors, closed keepouts, and fill protection boxes. Verified at scale: **385–429 dies** on 100 mm wafers (up to **88.3%** bbox utilization) and **4,085 dies** on 300 mm wafers (**92.3%** utilization) with zero violations. |
 | **Dummy Fill + Complete-Edge Clearance** | Optional mask dummy line fill (`horizontal`, `vertical`, `+45° diagonal`, `staggered`) with tiled generation, sliver filtering, and coverage reporting. Every candidate is verified on disk against **complete uncut edges (including holes)** using exact integer geometry — with bounded retry allowances and strict rejection on failure. |
 | **Readback & Atomic 4-File Delivery** | Exports `wafer.gds` (original hierarchy/layers preserved, no implicit mirroring, conflict-free auxiliary outlines, optional title `TEXT`), portable `layout.wafer.json`, `placements.csv`, and `manifest.json` (with source SHA-256 digests and selected-layer same-X `column_spacing` readback). Includes built-in `verify`, independent audit (`scripts/audit/check_export.py`), and cross-machine `restore`. |
-| **Local-First & Security-Hardened** | Rust + Tauri v2 desktop wrapper + bundled Python & KLayout engine + zero-CDN static web UI. Strictly bound to `127.0.0.1` loopback with same-origin checks, in-memory `X-Wafer-Token`, workspace process locks, and SHA-256 source-file binding. Private GDS files never leave your machine. |
+| **Local-First & Security-Hardened** | Native desktop wrapper + bundled local geometry engine + zero-CDN static web UI. Strictly bound to `127.0.0.1` loopback with same-origin checks, in-memory `X-Wafer-Token`, workspace process locks, and SHA-256 source-file binding. Private GDS files never leave your machine. |
 | **AI Agent & Multi-Agent Ready** | Ships with [`AGENTS.md`](AGENTS.md), standardized [`SKILL.md`](skills/wafer-studio/SKILL.md) workflows, a deterministic JSON job CLI (`wafer_studio.agent`), structured exit/error codes, and a multi-agent parallel strategy comparison framework — no vendor lock-in and no LLM coordinate guessing. |
 
 ---
@@ -33,14 +33,14 @@ HELIOS works completely standalone without AI, and is also architected from the 
 ### Core Design: AI Orchestrates, Deterministic Engine Computes & Verifies
 
 - **Zero model lock-in, zero cloud upload:** HELIOS embeds no LLM and no remote MCP service. Your private GDS files, workspaces, and session tokens stay strictly on `127.0.0.1`.
-- **No LLM coordinate guessing:** The agent never fabricates coordinates or edits raw GDS bytes. It dispatches structured UTF-8 JSON jobs (`api_version: 1`) through `python -m wafer_studio.agent`, while the local KLayout engine handles geometry placement, constraint checks, fill generation, export, and readback.
+- **No LLM coordinate guessing:** The agent never fabricates coordinates or edits raw GDS bytes. It dispatches structured UTF-8 JSON jobs (`api_version: 1`) through `python -m wafer_studio.agent`, while the local deterministic geometry engine handles placement, constraint checks, fill generation, export, and readback.
 - **Closed-loop error recovery & anti-drift gates:** Every step enforces `base_sha256` and `preview_sha256` revision hashes and returns deterministic exit codes (`0` OK, `2` bad args, `3` geometry violation, `4` stale plan/source changed, `5` transport/readback error) with stable machine-readable codes (`KEEPOUT`, `ROTATION_FORBIDDEN`, `STREET_CLEARANCE`, `ACCESS_BLOCKED`, `FILL_CLEARANCE`, `STALE_PREVIEW`, `SOURCE_CHANGED`).
 
 ```mermaid
 flowchart LR
     Agent["External AI Agent (AGENTS.md + SKILL.md)"]
     CLI["wafer_studio.agent (127.0.0.1 JSON CLI)"]
-    Engine["Local KLayout Engine (describe / arrange / check / preview / export)"]
+    Engine["HELIOS Local Engine (describe / arrange / check / preview / export)"]
     Bundle["Atomic 4-File Bundle (GDS + JSON + CSV + Manifest)"]
     Verify["wafer_studio verify + Independent Readback"]
 
@@ -77,7 +77,7 @@ For larger layout trade-offs, HELIOS defines a clean **isolated-workspace multi-
 2. **Strategy Agent A & Strategy Agent B** run in parallel on **separate isolated workspaces** (`ws-family/` running `family_center` vs. `ws-wide/` running `wide_center`) — zero write contention.
 3. **Reviewer Agent** compares both candidates read-only on identical metrics (blocking issues, placed/unplaced counts, used/remaining area, bbox utilization, optional fill coverage).
 4. **Single Release Writer** applies the winning candidate in `ws-release/`, re-previews to bind a fresh `preview_sha256`, and exports the four-file bundle.
-5. **Independent Verification & Human Sign-off** runs `wafer_studio verify` plus external EDA/KLayout geometry checks before final approval.
+5. **Independent Verification & Human Sign-off** runs `wafer_studio verify` plus independent external EDA / geometry audit checks before final approval.
 
 ---
 
@@ -132,14 +132,14 @@ Measured on the 14 synthetic millimeter-scale teaching dies across 6 folders (`S
 
 - **Install:** Go to **Releases → `v0.3.2`** and download `HELIOS-0.3.2-Windows-x64.zip`. Verify its SHA-256 against `RELEASE-SHA256.txt`, extract, and run `setup.exe`. Launch **HELIOS** or **HELIOS Offline Guide** from the Windows Start menu.
 - **Portable run:** Extract the repository or `HELIOS-0.3.2-source.zip` into a writable folder, verify `HELIOS.exe` against `FILES.sha256`, and double-click `HELIOS.exe`.
-- **Requirements & notes:** Windows x64 and **Microsoft Edge WebView2 Runtime** (Python & KLayout are bundled). Both `setup.exe` and `HELIOS.exe` are unsigned. By default, workspaces live in a `workspace` folder next to `HELIOS.exe`. Close HELIOS before backing up `workspace` or upgrading from v0.3.1.
+- **Requirements & notes:** Windows x64 and **Microsoft Edge WebView2 Runtime** (the desktop runtime is self-contained; no separate Python install required). Both `setup.exe` and `HELIOS.exe` are unsigned. By default, workspaces live in a `workspace` folder next to `HELIOS.exe`. Close HELIOS before backing up `workspace` or upgrading from v0.3.1.
 
 ### Option 2 · Run from Source (CLI, Agent Automation & Development)
 
 Requires Windows x64 and 64-bit CPython 3.12, 3.13, or 3.14. Open PowerShell in the repository root:
 
 ```powershell
-.\install.cmd                   # Creates isolated .venv with hash-pinned KLayout
+.\install.cmd                   # Creates isolated .venv with hash-pinned dependencies
 .\showcase.cmd 100 --flat 32.5  # 100 mm primary-flat wafer with 413 placed dies
 ```
 

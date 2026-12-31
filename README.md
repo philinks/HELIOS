@@ -2,7 +2,7 @@
 
 **简体中文 · [English](README.en.md)** · **v0.3.2 公开预览版** · **MIT 开源许可**
 
-> **本地优先的晶圆与单曝光场 GDS 排版工作台 —— 基于 KLayout 几何引擎，提供写盘全边回读校验与确定性 AI Agent 协同能力。**
+> **本地优先的晶圆与单曝光场 GDS 排版工作台 —— 融合多模式自动排片、全边几何回读校验与确定性 AI Agent 协同能力。**
 
 HELIOS 将已有的 GDS 芯片排布到整片晶圆（圆片或带主平边）或单个曝光场中，把多模式自动排片、刚性组合交互精调、可选掩膜冗余线填充，以及基于写盘回读的原子四件套导出整合在同一套纯本地工具里——无需联网、零云端依赖、私有版图永不离机。
 
@@ -21,7 +21,7 @@ HELIOS 将已有的 GDS 芯片排布到整片晶圆（圆片或带主平边）�
 | **7 组可编辑光子/光电平台约束预设** | 内置 `generic`、`sin`、`sio2`、`soi`、`inp`、`ln`、`hybrid` 七组可编辑教学约束（划片道、允许旋转角、光口/探针通道、闭合禁区、填充保护框）。实测 100 mm 晶圆排入 **385–429 颗**（最高 **88.3%** 包围盒利用率），300 mm 晶圆排入 **4,085 颗**（**92.3%** 利用率），0 越界、0 重叠、0 违规。 |
 | **掩膜冗余填充 + 全边精确净距验收** | 支持水平、垂直、+45° 斜线、交错断线 4 种掩膜线填充图案，具备分块生成、碎块过滤和原图/填充/并集覆盖率统计；写盘后对**完整边（含孔洞）**执行精确整数几何净距验收，净距不足自动有界增大裕量重试，不合格绝不交付。 |
 | **写盘回读 + 原子四件套交付** | 导出自动生成 `wafer.gds`（保留原层级/图层与朝向、无冲突辅助轮廓层、可选 GDS 抬头 `TEXT`）、便携 `layout.wafer.json`、`placements.csv` 与 `manifest.json`（含输入源 SHA-256 及选层同-X 净距回读 `column_spacing`）；配套内置 `verify`、独立审计脚本 `scripts/audit/check_export.py` 及跨机恢复 `restore`。 |
-| **本地优先 · 零云端 · 数据安全** | Rust + Tauri v2 桌面壳 + 内置 Python / KLayout 引擎 + 零外部 CDN 静态工作台；服务严格限定于 `127.0.0.1` 回环地址，配合同源校验、内存令牌 `X-Wafer-Token`、工作区进程锁与源 GDS SHA-256 防篡改绑定，私有版图完全留在本机。 |
+| **本地优先 · 零云端 · 数据安全** | 原生桌面客户端 + 内置本地计算引擎 + 零外部 CDN 静态工作台；服务严格限定于 `127.0.0.1` 回环地址，配合同源校验、内存令牌 `X-Wafer-Token`、工作区进程锁与源 GDS SHA-256 防篡改绑定，私有版图完全留在本机。 |
 | **原生 AI Agent 与多 Agent 协同** | 仓库自带 [`AGENTS.md`](AGENTS.md)、标准化 [`SKILL.md`](skills/wafer-studio/SKILL.md) 流程、确定性 JSON 作业接口（`wafer_studio.agent`）、结构化错误码闭环与多 Agent 隔离并行协作规范——不绑定任何模型厂商，绝不靠大模型瞎猜坐标。 |
 
 ---
@@ -33,14 +33,14 @@ HELIOS 既可以完全脱离 AI、单人离线在桌面/浏览器中使用，也
 ### 核心设计理念：AI 负责决策编排，本地确定性引擎负责几何计算与把关
 
 - **不绑定模型、不上传私有 GDS**：HELIOS 自身不内置黑盒大模型、不依赖云端 MCP 服务；所有版图数据、工作区和会话令牌都严格留在本地 `127.0.0.1` 回环中。
-- **拒绝“大模型猜坐标”**：外部 Agent 不直接手算坐标或篡改 GDS，而是通过标准 UTF-8 JSON 调用本机作业 CLI（`python -m wafer_studio.agent`），由本地 KLayout 引擎确定性地执行排片、约束检查、填充、组装和写盘回读。
+- **拒绝“大模型猜坐标”**：外部 Agent 不直接手算坐标或篡改 GDS，而是通过标准 UTF-8 JSON 调用本机作业 CLI（`python -m wafer_studio.agent`），由本地确定性几何引擎执行排片、约束检查、填充、组装和写盘回读。
 - **强一致性闸口 + 结构化自愈闭环**：每次操作强制校验 `base_sha256` 与 `preview_sha256` 摘要，返回清晰退出码（`0` 成功、`2` 参数错误、`3` 几何违规、`4` 草案/源文件版本过期、`5` 传输或回读异常）与稳定错误码（`KEEPOUT`、`ROTATION_FORBIDDEN`、`STREET_CLEARANCE`、`ACCESS_BLOCKED`、`FILL_CLEARANCE`、`STALE_PREVIEW`、`SOURCE_CHANGED` 等），让 Agent 能依据实报信息精准修复并重试，绝不静默产出坏图。
 
 ```mermaid
 flowchart LR
     Agent["外部 AI Agent（AGENTS.md + SKILL.md）"]
     CLI["wafer_studio.agent（127.0.0.1 JSON 作业入口）"]
-    Engine["本地 KLayout 引擎（describe / arrange / check / preview / export）"]
+    Engine["HELIOS 本地几何引擎（describe / arrange / check / preview / export）"]
     Bundle["原子四件套（GDS + JSON + CSV + Manifest）"]
     Verify["wafer_studio verify + 独立几何回读审计"]
 
@@ -77,7 +77,7 @@ flowchart LR
 2. **策略执行 A & B（并行）**：在**两个完全隔离的工作区**并发运行（`ws-family/` 跑 `family_center` vs `ws-wide/` 跑 `wide_center`），严禁双写同一目录。
 3. **复核者（Reviewer）**：以只读方式按同一口径对比两版候选的阻塞问题、实排/未排颗数、安全区与剩余面积、包围盒利用率与可选填充覆盖率。
 4. **唯一出口写入者（Release Writer）**：在正式工作区 `ws-release/` 应用胜出方案、重新预览绑定 `preview_sha256` 并导出四件套。
-5. **独立几何核查与人工签核**：执行 `wafer_studio verify` 并配合独立 KLayout / 外部脚本交叉验证后最终放行。
+5. **独立几何核查与人工签核**：执行 `wafer_studio verify` 并配合独立 EDA 工具 / 外部脚本交叉验证后最终放行。
 
 ---
 
@@ -132,14 +132,14 @@ flowchart LR
 
 - **安装使用**：在仓库右侧 **Releases → `v0.3.2`** 下载 `HELIOS-0.3.2-Windows-x64.zip`，对照 `RELEASE-SHA256.txt` 核验后解压并双击运行 `setup.exe`。安装后从 Windows 开始菜单启动 **HELIOS** 或 **HELIOS Offline Guide**。
 - **便携运行**：下载并解压完整仓库或 `HELIOS-0.3.2-source.zip` 到可写目录，对照 `FILES.sha256` 核验后直接双击根目录的 `HELIOS.exe`。
-- **运行前提与提醒**：需 Windows x64 与 **Microsoft Edge WebView2 Runtime**（Python 与 KLayout 已内置）。安装程序与应用均未签名。默认在 `HELIOS.exe` 旁建立独立的 `workspace`；备份或从 v0.3.1 升级前请先关闭 HELIOS 并备份整个工作区。
+- **运行前提与提醒**：需 Windows x64 与 **Microsoft Edge WebView2 Runtime**（桌面版已内置完整运行环境，无需另装 Python）。安装程序与应用均未签名。默认在 `HELIOS.exe` 旁建立独立的 `workspace`；备份或从 v0.3.1 升级前请先关闭 HELIOS 并备份整个工作区。
 
 ### 方式二 · 从源码运行（CLI、Agent 自动化与二次开发）
 
 在 Windows x64 上准备 64 位 CPython 3.12 / 3.13 / 3.14，在仓库根目录打开 PowerShell：
 
 ```powershell
-.\install.cmd                   # 自动建立隔离 .venv 并安装哈希锁定的 KLayout
+.\install.cmd                   # 自动建立隔离 .venv 并安装哈希锁定依赖
 .\showcase.cmd 100 --flat 32.5  # 打开 100 mm 主平边晶圆示例（413 颗已排芯片）
 ```
 
