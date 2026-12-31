@@ -10,6 +10,10 @@ HELIOS places existing GDS dies onto a full wafer (round or with primary flat) o
 
 [![HELIOS in use: merge two dies, move the group into a column, and read back the GDS](docs/media/demo.gif)](docs/media/demo.mp4)
 
+| Column Editing & Rigid-Group Snapping | Wafer Size Switching & Live Re-Layout |
+| :---: | :---: |
+| ![HELIOS column gestures demo](docs/media/columns.gif) | ![HELIOS wafer size switching demo](docs/media/wafer-sizes.gif) |
+
 [Watch the 51-second demo](docs/media/demo.mp4) · [Watch the 113.5-second walkthrough](docs/media/walkthrough.mp4) · [Offline quick start](docs/guide/index.html#en) · [AI Agent guide](docs/agents/README.md) · [Multi-Agent workflow](docs/team.md)
 
 ---
@@ -87,10 +91,9 @@ For larger layout trade-offs, HELIOS defines a clean **isolated-workspace multi-
 
 [![Full-wafer layout in the dark workbench](docs/media/hero-4k.png)](docs/media/hero-4k.png)
 
-| Interactive Editing & Wafer Views | Preview |
+| More Videos & High-Resolution Views | Preview |
 | --- | --- |
 | **51s Demo & 113.5s Walkthrough** (bilingual subtitles, 1080p/4K) | [51s Demo MP4](docs/media/demo.mp4) · [113.5s Walkthrough MP4](docs/media/walkthrough.mp4) · [Local Chapter Player](docs/media/index.html#en) |
-| **Column Editing & Wafer Size Switching** | [Column editing GIF](docs/media/columns.gif) · [Wafer sizes GIF](docs/media/wafer-sizes.gif) |
 | **Exposure Field, Custom Field & Light Theme** | [26×33 mm Exposure field](docs/media/stepper-4k.png) · [Custom field](docs/media/custom-field.png) · [Light workbench](docs/media/workbench-light.png) |
 
 > **Note:** On GitHub, clicking `.html` files shows source code. Download and extract the release or repository to open the [offline interactive guide](docs/guide/index.html#en) and [chapter video player](docs/media/index.html#en) directly in your browser.

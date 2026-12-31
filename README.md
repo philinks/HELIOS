@@ -10,6 +10,10 @@ HELIOS 将已有的 GDS 芯片排布到整片晶圆（圆片或带主平边）�
 
 [![HELIOS 实际操作：框选合并、整组入列与 GDS 净距回读](docs/media/demo-zh-CN.gif)](docs/media/demo-zh-CN.mp4)
 
+| 列操作与刚性组合实时调整 | 晶圆直径与自动排片实时切换 |
+| :---: | :---: |
+| ![HELIOS 列操作实时演示](docs/media/columns-zh-CN.gif) | ![HELIOS 切换晶圆直径实时演示](docs/media/wafer-sizes-zh-CN.gif) |
+
 [看 51 秒宣传片](docs/media/demo-zh-CN.mp4) · [看 113.5 秒操作教程](docs/media/walkthrough-zh-CN.mp4) · [离线快速入门](docs/guide/index.html#zh-CN) · [AI Agent 协同指南](docs/agents/README.zh-CN.md) · [多 Agent 团队协作](docs/team.zh-CN.md)
 
 ---
@@ -87,10 +91,9 @@ flowchart LR
 
 [![深色工作台与晶圆全景](docs/media/hero-4k.png)](docs/media/hero-4k.png)
 
-| 演示内容 | 查看入口 |
+| 更多视频与高清视图 | 查看入口 |
 | --- | --- |
 | **51 秒宣传片 & 113.5 秒完整教程**（双语字幕、1080p/4K） | [51 秒中文宣传片](docs/media/demo-zh-CN.mp4) · [113.5 秒中文教程](docs/media/walkthrough-zh-CN.mp4) · [本地分章播放器](docs/media/index.html#zh-CN) |
-| **列操作 & 晶圆直径实时切换** | [列操作动图](docs/media/columns-zh-CN.gif) · [切换晶圆直径动图](docs/media/wafer-sizes-zh-CN.gif) |
 | **单曝光场、自定义单场与浅色主题** | [26×33 mm 曝光场](docs/media/stepper-4k.png) · [自定义单场](docs/media/custom-field.png) · [浅色工作台](docs/media/workbench-light.png) |
 
 > **提示**：在 GitHub 网页直接点击 `.html` 文件会显示网页源码。下载并解压发行包或仓库后，即可在本机浏览器直接打开[双语离线操作指南](docs/guide/index.html#zh-CN)和[分章视频播放器](docs/media/index.html#zh-CN)。
